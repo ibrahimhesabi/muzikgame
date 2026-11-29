@@ -200,8 +200,8 @@ kpop:{n:'K-Pop',e:'🇰🇷',s:['BTS','BLACKPINK','TWICE','Stray Kids','NewJeans
 const ADD={
 tpop:'İrem Derici,Derya Uluğ,Gülben Ergen,Mustafa Ceceli,Murat Dalkılıç,Bilal Sonses,Melek Mosso,Tuğba Yurt,Soner Sarıkabadayı,Sinan Akçıl,Nazan Öncel,Linet,Pınar Soykan,Yalın,Gökçe,Ebru Polat,Deniz Seki,Tan Taşçı,Cem Adrian,Kıraç,Mehmet Erdem,Burak Bulut,Alişan,Özgün,Hülya Avşar,Kayahan,Sena Şener,Buray,Can Bonomo,Melike Şahin,Yaşar,Doğuş,Işın Karaca,Murat Göğebakan,Çağatay Akman,Kerimcan Durmaz,Ogeday,Ayşegül Aldinç,Mirkelam,Rafet El Roman,Candan Erçetin,Level,Murat Boz,Sezen Aksu,Ahmet Selçuk İlkan,Emrah,Selin,Elvan Günaydın,Ferhat Göçer,Hakan Altun',
 tnew:'Buray,Can Bonomo,Melike Şahin,Kerimcan Durmaz,Sena Şener,Doğuş,Ogeday,Çağatay Akman,Elif Buse Doğan,Yaşar,Kaan Boşnak,İrem Derici,Melek Mosso,Bilal Sonses,Mustafa Ceceli',
-trock:'Harun Tekin,Aylin Aslım,Baba Zula,Pentagram,Ogün Sanlısoy,Gökhan Kırdar,Almora,Birsen Tezer,Vega,Yaşar,Kenan Doğulu,Mazhar Alanson,Fikret Kızılok,Selda Bağcan,Ayna,Sakin,Dolu Kadehi Ters Tut,Gevende,Hayalet,Karakedi',
-arab:'Gülden Karaböcek,Neşe Karaböcek,Nur Yoldaş,Hüseyin Kağıt,Çelik,Yeşim Salkım,Kubat,Sevcan Orhan,Emel Müftüoğlu,İzzet Yıldızhan,Murat Göğebakan,Sinan Özen,Hakan Taşıyan,Ayten Rasul,Cengiz Özkan,Yılmaz Çelik,Oğuz Aksaç,Kemal Doğulu,Yıldız Tilbe,Ebru Yaşar',
+trock:'Harun Tekin,Aylin Aslım,Baba Zula,Pentagram,Ogün Sanlısoy,Gökhan Kırdar,Almora,Birsen Tezer,Vega,Yaşar,Mazhar Alanson,Fikret Kızılok,Selda Bağcan,Ayna,Sakin,Dolu Kadehi Ters Tut,Gevende,Hayalet,Karakedi',
+arab:'Gülden Karaböcek,Neşe Karaböcek,Nur Yoldaş,Hüseyin Kağıt,Çelik,Yeşim Salkım,Kubat,Sevcan Orhan,Emel Müftüoğlu,İzzet Yıldızhan,Murat Göğebakan,Sinan Özen,Hakan Taşıyan,Ayten Rasul,Cengiz Özkan,Yılmaz Çelik,Oğuz Aksaç',
 trap:'Cakal,Patron,Lil Zey,Hidra,Joker,Kamufle,Fuat Ergin,Bege,Yener Çevik,Muti,Ceg,Ezhel,Lvbel C5,Defkhan,Sokrat St,Esmer,Eypio,Rap Anıl',
 halk:'Ali Kınık,Özay Gönlüm,Mahmut Tuncer,Hasret Gültekin,Ferdi Özbeğen,Esin Afşar,Aysun Gültekin,Nesrin Sipahi,Mazlum Çimen,Hakkı Bulut,Musa Eroğlu,Barış Manço,Cem Karaca,Ayten Alpman,Hümeyra,Ahmet Kaya,Yeni Türkü,Çiğdem Tunç,Sevda Ertuğ',
 nost:'Alişan,Gülben Ergen,Çelik,Yeliz,Burcu Güneş,Kayahan,Barış Akarsu,Ahmet Selçuk İlkan,Nazan Öncel,Seden Gürel,Ayşe Hatun Önal,Mehmet Erdem,Hakan Altun,Cenk Eren,Çağla,Gülşen,Hande Yener,Bülent Ersoy,İzel',
@@ -213,6 +213,7 @@ r80:'Queen,Dire Straits,Eagles,Fleetwood Mac,Kate Bush,Blondie,Culture Club,Wham
 latin:'Rauw Alejandro,Feid,Myke Towers,Natti Natasha,Chayanne,Alejandro Sanz,Juan Luis Guerra,Jesse & Joy,CNCO,Reik,Prince Royce,Farruko,Anuel AA,Sech,Black Eyed Peas,Gente de Zona,Don Omar,Tito El Bambino,Christian Nodal,Maná',
 kpop:'Kep1er,NCT 127,NCT DREAM,TOMORROW X TOGETHER,THE BOYZ,MONSTA X,Apink,Wonder Girls,f(x),Sunmi,HYUNA,CL,Zico,Dean,Crush,Jay Park,Rain,BoA,Lisa,Rosé,Jennie,Jisoo,Suga,RM,J-Hope'};
 for(const k in ADD)G[k].s=[...new Set(G[k].s.concat(ADD[k].split(',').map(x=>x.trim())))];
+{const AR=new Set(G.arab.s.map(norm));for(const k in G)if(k!='arab')G[k].s=G[k].s.filter(a=>!AR.has(norm(a)))}
 G.tpop.s=G.tpop.s.filter(a=>!['Perma','Barış Yüksekkaya','Zeki Arkun','Aydeed'].includes(a));
 
 /* ---- 15 oyun ---- */
@@ -242,7 +243,7 @@ window[f]=d=>{clearTimeout(to);s.remove();delete window[f];ok(d)};s.onerror=()=>
 let jpT=0;
 const jp=async(u,n=3)=>{const now=Date.now(),t=Math.max(now,jpT);jpT=t+120;if(t>now)await new Promise(r=>setTimeout(r,t-now));
 const d=await jp0(u,0);if(d&&d.error&&n>1&&(d.error.code==4||d.error.code==700||!d.error.code)){await new Promise(r=>setTimeout(r,1500));return jp(u,n-1)}return d};
-let ARID={};try{ARID=JSON.parse(localStorage.arid5||'{}')}catch(e){}
+let ARID={};try{ARID=JSON.parse(localStorage.arid6||'{}')}catch(e){}
 let AC={};try{AC=JSON.parse(localStorage.acnt||'{}')}catch(e){}
 const HINT={manifest:['Zamansızdık','Toz Pembe','Hileli','Snap','Tralala'],aura:['YUH','Tuzak','PES'],karm6:['İhtimal','Blok Blok','Keşke Benim Olsa'],crush:['CRUSH!'],radik5l:['Hayran'],radikal:['Hayran'],mantra:['Bi Kiss'],
 perma:['Bulamazsın'],aydeed:['SHININ','BOŞUNA','BULUNMASINLAR','Bilmezdim'],'zeki arkun':['Yeni Biri','ÖPÜCÜK','Hoşuna Gidiyo']},
@@ -257,7 +258,7 @@ let SEEN=[];try{SEEN=JSON.parse(localStorage.seen2||'[]')}catch(e){}
    1) arama sonucundaki ŞARKI ADI da ipucuyla eşleşmeli (eskiden sadece sanatçı adına bakılıyordu → yanlış grup geliyordu)
    2) sanatçının en çok dinlenenlerinde ipucu şarkı olmalı  3) çıkış tarihi grubun kuruluşundan önce olmamalı */
 async function findId(name){if(ARID[name])return ARID[name];
-const sv=id=>{ARID[name]=id;try{localStorage.arid5=JSON.stringify(ARID)}catch(e){}return id},k=norm(name),hs=HINT[k];
+const sv=id=>{ARID[name]=id;if(!HINT[norm(name)])try{localStorage.arid6=JSON.stringify(ARID)}catch(e){}return id},k=norm(name),hs=HINT[k];
 if(FIXID[k])return sv(FIXID[k]);
 if(hs){const ns=ALIAS[k]||[name],bad=BADID[k]||[],mn=HDATE[k],seen=new Set();
 const verify=async id=>{if(bad.includes(id))return 0;try{const tp=await jp(`https://api.deezer.com/artist/${id}/top?limit=50`),l=(tp.data||[]).filter(x=>hs.some(h=>like(x.title,h)));if(!l.length)return 0;
@@ -277,9 +278,10 @@ return 0}
 async function topTr(name,lim,frac,minK){const id=await findId(name);if(!id){MISS.add(name);return[]}
 const r=await jp(`https://api.deezer.com/artist/${id}/top?limit=50`);
 const base=(r.data||[]).filter(x=>x.preview&&x.artist&&x.album&&!BAD.test(x.title+' '+x.album.title));
-let L=base.filter(x=>x.artist.id==id);if(L.length<3&&!HINT[norm(name)])L=base;
+let L=base.filter(x=>x.artist.id==id);if(!L.length&&!HINT[norm(name)])L=base;
 L.sort((a,b)=>(b.rank||0)-(a.rank||0));
 {const sn=new Set();L=L.filter(x=>{const k=norm(clean(x.title_short||x.title));if(sn.has(k))return false;sn.add(k);return true})}
+{const hs=HINT[norm(name)];if(hs&&!FIXID[norm(name)]&&!L.some(x=>hs.some(h=>like(x.title,h)))){MISS.add(name);return[]}}
 if(frac>0&&L.length){const mx=L[0].rank||0,cut=L.filter(x=>(x.rank||0)>=mx*frac);L=cut.length>=minK?cut:L.slice(0,minK)}
 if(!L.length)MISS.add(name);
 return L.slice(0,lim).map((x,i)=>({id:x.id,t:clean(x.title_short||x.title),a:x.artist.name,p:x.preview,du:(x.contributors||[]).length>1||/feat\.?|ft\.|\bwith\b/i.test(x.title),i:x.album.cover_big,y:0,pi:i,al:clean(x.album.title),ia:!/-\s*(single|ep)$/i.test(x.album.title)&&norm(clean(x.album.title))!=norm(clean(x.title_short||x.title))}))}
@@ -295,21 +297,28 @@ return out}
 const bal=P0=>{const g={};P0.forEach(t=>(g[t.g||'']=g[t.g||'']||[]).push(t));const ls=shuf(Object.keys(g)).map(k=>spread(g[k])),o=[];for(let i=0;ls.some(l=>i<l.length);i++)ls.forEach(l=>l[i]&&o.push(l[i]));return o};
 const spread=T=>{const S=new Set(SEEN),g={},o=[];T.forEach(t=>{(g[t.a]=g[t.a]||[]).push(t);t.k=(t.pi||0)+Math.random()*4+(S.has(t.id)?100:0)});Object.values(g).forEach(a=>a.sort((x,y)=>x.k-y.k).forEach((t,i)=>{t.o=i+Math.random()+(S.has(t.id)?50:0);o.push(t)}));return o.sort((x,y)=>x.o-y.o)};
 const opts=(T,tr,f)=>{const o=[tr[f]];for(const x of shuf(T))if(x[f]&&!o.includes(x[f])){o.push(x[f]);if(o.length>3)break}return shuf(o)};
-const fbm=()=>{const ok=['ad','heardle','rast','son','derin','sincap'],s=cfg.m.includes('karma')?['ad','heardle','rast','son']:cfg.m.filter(x=>ok.includes(x));return s.length?pick(s):'ad'};
 function mk(pool,c){const T=bal(pool),ids=Object.keys(M).slice(0,-1),qs=[],used=new Set();let la='';
-for(let k=0;k<c.n;k++){let m=pick(c.m);if(m=='karma')m=pick(ids);const cv=['blur','tile','album'].includes(m);
-const okx=x=>!used.has(x)&&(!cv||x.ia)&&(m!='sanatci'||!x.du),tr=T.find(x=>okx(x)&&x.a!=la)||T.find(okx)||T.find(x=>!used.has(x));used.add(tr);la=tr.a;
-if(cv&&!tr.ia||(m=='ana'||m=='adam')&&!/[a-z]{3}/.test(norm(tr.t)))m=fbm();
+const okm=(m,x)=>(!['blur','tile','album'].includes(m)||x.ia)&&(m!='sanatci'||!x.du)&&((m!='ana'&&m!='adam')||/[a-z]{3}/.test(norm(x.t)));
+for(let k=0;k<c.n;k++){let m=pick(c.m);if(m=='karma')m=pick(ids);
+const tr=T.find(x=>!used.has(x)&&okm(m,x)&&x.a!=la)||T.find(x=>!used.has(x)&&okm(m,x));
+if(!tr){qs.push({m,bad:1});continue}used.add(tr);la=tr.a;
 const q={m,tr,rs:rnd(16),sw:rnd(2)};
-if(m=='eski'){q.t2=T.find(x=>x!=tr&&!used.has(x))||T.find(x=>x!=tr);used.add(q.t2)}
-if(m=='ana')q.sc=tr.t.toLocaleUpperCase('tr').split(' ').map(w=>{let s=w;for(let i=0;i<6&&s==w&&w.length>1;i++)s=shuf(w.split('')).join('');return s}).join(' ');
+if(m=='eski'){q.t2=T.find(x=>x!=tr&&!used.has(x));if(q.t2)used.add(q.t2);else q.bad=1}
+if(m=='ana')q.sc=tr.t.toLocaleUpperCase('tr').split(' ').map(w=>{let z=w;for(let i=0;i<6&&z==w&&w.length>1;i++)z=shuf(w.split('')).join('');return z}).join(' ');
 qs.push(q)}return qs}
-function setOpts(qs,T){qs.forEach(q=>{const tr=q.tr;
-if(q.m=='sanatci'&&(tr.du||new Set(T.map(x=>x.a)).size<4))q.m=fbm();
-if(q.m=='yil'&&(!tr.y||tr.y<1960||tr.y>2026))q.m=fbm();
-if(q.m=='eski'&&!(tr.y&&q.t2&&q.t2.y&&Math.abs(tr.y-q.t2.y)>1))q.m=(tr.y>=1960&&tr.y<=2026&&(cfg.m.includes('yil')||cfg.m.includes('karma')))?'yil':fbm();
-if(q.m=='ad')q.o=opts(T,tr,'t');if(q.m=='sanatci')q.o=opts(T,tr,'a');
-if(q.m=='album'){const o=[{k:tr.al,i:tr.i}];for(const x of shuf(T))if(x.ia&&!o.some(y=>norm(y.k)==norm(x.al))){o.push({k:x.al,i:x.i});if(o.length>3)break}q.o=shuf(o);if(q.o.length<3){q.m=fbm();q.o=opts(T,tr,'t')}}})}
+function setOpts(qs,T){const AN=[...new Set(Object.values(G).flatMap(g=>g.s))];qs.forEach(q=>{if(q.bad)return;const tr=q.tr;
+if(q.m=='ad')q.o=opts(T,tr,'t');
+if(q.m=='sanatci'){let o=opts(T,tr,'a');if(o.length<4){const src=tr.g&&G[tr.g]?G[tr.g].s:AN;for(const n of shuf(src)){if(o.length>3)break;if(!o.some(y=>norm(y)==norm(n)))o.push(n)}o=shuf(o)}q.o=o}
+if(q.m=='album'){const o=[{k:tr.al,i:tr.i}];for(const x of shuf(T))if(x.ia&&!o.some(y=>norm(y.k)==norm(x.al))){o.push({k:x.al,i:x.i});if(o.length>3)break}q.o=shuf(o);if(q.o.length<2)q.bad=1}})}
+/* Yıl/Hangisi Eski: yıl bilgisi yoksa şarkıyı değiştir; Eski'de yıl farkı rastgele (1-2 / 3-6 / 7-12 / 13+) */
+async function fixYears(qs,T){if(!qs.some(q=>q.m=='yil'||q.m=='eski'))return;
+const vy=x=>x&&x.y>=1960&&x.y<=2026,used=new Set(qs.flatMap(q=>[q.tr,q.t2].filter(Boolean))),cand=shuf(T.filter(x=>!used.has(x))).slice(0,18);
+await years(cand.map(x=>({tr:x})));const free=cand.filter(vy);
+qs.filter(q=>q.m=='yil'&&!vy(q.tr)).forEach(q=>{if(free.length)q.tr=free.splice(rnd(free.length),1)[0];else q.bad=1});
+const es=qs.filter(q=>q.m=='eski');es.forEach(q=>{[q.tr,q.t2].forEach(x=>vy(x)&&free.push(x))});
+const GR=[[1,2],[3,6],[7,12],[13,40]];
+es.forEach(q=>{const[lo,hi]=pick(GR);let best=[],bd=1e9;for(let i=0;i<free.length;i++)for(let j=i+1;j<free.length;j++){const g=Math.abs(free[i].y-free[j].y);if(!g)continue;const d=g<lo?lo-g:g>hi?g-hi:0;if(d<bd){bd=d;best=[[i,j]]}else if(d==bd)best.push([i,j])}
+if(!best.length){q.bad=1;return}const[i,j]=pick(best),x=free[i],y=free[j];free.splice(j,1);free.splice(i,1);q.tr=x;q.t2=y})}
 async function oldPick(qs,T){const used=new Set(qs.flatMap(q=>[q.tr,q.t2].filter(Boolean)));
 for(const q of qs.filter(q=>q.m=='yil')){const c=shuf(T.filter(x=>!used.has(x))).slice(0,5);await years(c.map(x=>({tr:x})));const ok=c.concat(q.tr).filter(x=>x.y>=1960&&x.y<=2026).sort((a,b)=>a.y-b.y);if(ok.length){const w=ok[rnd(Math.min(3,ok.length))];if(w!=q.tr){q.tr=w;used.add(w)}}}}
 async function years(qs){const ts=new Map();qs.forEach(q=>{ts.set(q.tr.id,q.tr);if(q.t2)ts.set(q.t2.id,q.t2)});
@@ -348,7 +357,7 @@ if(d.t=='ans'&&inGame&&P[id]&&!P[id].d){const p=P[id];p.d=1;p.s+=d.pts;p.l=d.pts
 async function start(){if(cfg.mode=='auction'?!cfg.ac.length:(!cfg.m.length||(!cfg.g.length&&!cfg.ar.length)))return;if(cfg.mode=='auction')return astart();inGame=1;bc({t:'load'});const pool=await build(),miss=[...MISS].filter(n=>cfg.ar.includes(n));
 if(pool.length<cfg.n+4){inGame=0;alert((miss.length?'Deezer üzerinde önizlemeli şarkısı bulunamayan: '+miss.join(', ')+'\n\n':'')+'Yeterli şarkı bulunamadı. Daha fazla sanatçı/tür seç veya tur sayısını azalt. (İnternet bağlantını da kontrol et.)');return bc({t:'lobby',P,cfg})}
 if(miss.length)alert('Şu sanatçıların Deezer üzerinde önizlemeli şarkısı bulunamadı, bu oyunda atlandı: '+miss.join(', '));
-Object.values(P).forEach(p=>p.s=0);const q=mk(pool,cfg);await years(q);await oldPick(q,pool);setOpts(q,pool);q.forEach(x=>{SEEN.push(x.tr.id);if(x.m=='eski'&&x.t2)SEEN.push(x.t2.id)});SEEN=SEEN.slice(-300);try{localStorage.seen2=JSON.stringify(SEEN)}catch(e){}bc({t:'start',qs:q});nxt(0)}
+Object.values(P).forEach(p=>p.s=0);let q=mk(pool,cfg).filter(x=>!x.bad);await years(q);await fixYears(q,pool);setOpts(q,pool);q=q.filter(x=>!x.bad);if(!q.length){inGame=0;alert('Seçtiğin oyun modu için uygun şarkı bulunamadı. Başka sanatçı veya tür seçmeyi dene.');return bc({t:'lobby',P,cfg})}q.forEach(x=>{SEEN.push(x.tr.id);if(x.m=='eski'&&x.t2)SEEN.push(x.t2.id)});SEEN=SEEN.slice(-300);try{localStorage.seen2=JSON.stringify(SEEN)}catch(e){}bc({t:'start',qs:q});nxt(0)}
 function nxt(i){if(i>=qs.length){inGame=0;return bc({t:'end',P})}cur=i;rv=0;Object.values(P).forEach(p=>{p.d=0;p.l=0});bc({t:'q',i});clearTimeout(tmr);tmr=setTimeout(reveal,QT*1000+800)}
 function reveal(){if(rv)return;rv=1;clearTimeout(tmr);bc({t:'rev',i:cur,P})}
 function handle(m){
@@ -545,9 +554,9 @@ plist=()=>`<div class=card style="padding:8px 14px;margin:0">`+Object.entries(P)
 const auSet=()=>{const n=Object.keys(CE).length,all=cfg.ac.length>=n;return `<div class=card><h2><b>1</b> Ünlü kategorileri · ${cfg.ac.length}/${n}</h2><div class=row style="margin-bottom:10px"><input id=acq value="${esc(AQ)}" placeholder="Kategori ara…"><button class="btn ghost" id=acall style="width:auto">${all?'Hepsini iptal et':'Hepsi'}</button><button class="btn ghost" id=acr style="width:auto">🎲 5</button></div><div id=acg style="max-height:320px;overflow:auto">${Object.entries(CE).map(([k,g])=>`<button class="chip ${cfg.ac.includes(k)?'on':''}" data-ac="${k}">${g.e} ${g.n}</button>`).join('')}</div></div><details class=card><summary style="cursor:pointer"><b>Nasıl oynanır?</b></summary><p class=m style="margin:8px 0 0">Herkes <b>$${AUC}</b> ile başlar. Sırayla çıkan ünlülere teklif ver; rakip pas geçerse ya da süre dolarsa en yüksek teklif alır. ${AUW} ünlüye ulaşan oyuncu teklif veremez. Ünlülerin gizli bir popülerlik puanı var, toplamı en yüksek olan kazanır. Tek başına oynarsan rakibin 🤖 Bot olur.</p></details>`};
 
 /* Ünlü fotoğrafı: Wikipedia (sayfa + arama) → Deezer sanatçı resmi → (üyeler için) grubun resmi. Resimsiz ünlü çıkmasın diye eksikler yenisiyle değişir */
-const FC={};try{Object.assign(FC,JSON.parse(localStorage.fc3||'{}'))}catch(e){}
+const FC={};try{Object.assign(FC,JSON.parse(localStorage.fc4||'{}'))}catch(e){}
 const BIO=/karakter|character|fictional|futbolcu|footballer|athlete|sporcu|basketbolcu|basketball|tennis|boxer|sprinter|driver|swimmer|golfer|komedyen|comedian|yazar|writer|youtuber|streamer|internet|mitoloji|mytholog|god|goddess|tanrı|video game|anime|manga|cartoon|çizgi|superhero|süper kahraman|film|series|dizi|sultan|emperor|physicist|scientist|bilim|inventor|queen|king|general|poet|şair|president|architect|mimar|DJ|producer|sunucu|presenter|model|hero|villain|mouse|duck|detective|wizard|pirate|şarkıcı|rapçi|müzisyen|besteci|söz yazarı|solist|grup|oyuncu|sanatçı|singer|rapper|musician|songwriter|vocalist|band|actor|actress|dancer|idol/i,
-tm=(t,n)=>{const a=norm(t),b=norm(n);return a==b||a.startsWith(b+' ')||b.split(' ').every(w=>a.includes(w))||lev(a,b)<=Math.max(1,Math.floor(b.length/6))},
+tm=(t,n)=>{const a=norm(String(t).replace(/\s*\(.*?\)\s*/g,' ')),b=norm(n),aw=a.split(' '),bw=b.split(' ');return a==b||lev(a,b)<=Math.floor(b.length/8)||(bw.length>1&&bw.every(w=>aw.includes(w)))||(bw.length==1&&aw[0]==b)},
 WQ={'Ceza':['Ceza (rapçi)','Ceza (rapper)'],'Hadise':['Hadise Açıkgöz','Hadise'],'Mero':['Mero (rapçi)'],'Sıla':['Sıla Gençoğlu'],'Edis':['Edis (şarkıcı)'],'Simge':['Simge Sağın'],'Tarkan':['Tarkan Tevetoğlu','Tarkan']};
 async function wiki(lang,t){try{const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g,'_'))}?redirect=true`);if(!r.ok)return'';const d=await r.json();
 if(d.type=='disambiguation'||!d.thumbnail||/logo|flag|map|signature|seal|\.svg|icon|coat_of/i.test(d.thumbnail.source))return'';if(!tm(d.title||'',t.replace(/ \(.*\)$/,'')))return'';if(!BIO.test((d.description||'')+' '+(d.extract||'')))return'';return d.thumbnail.source.replace(/\/\d+px-/,'/500px-')}catch(e){return''}}
@@ -557,13 +566,14 @@ async function dzPic(name){try{const r=await jp('https://api.deezer.com/search/a
 const GP={},MUSIC=new Set(['tsing','trock','yrock','ypop','trap','yrap','kpop','dj','halk','diva','erk','bandlar','popg','kgrup','latin2','arab','nost','yeni','besteci']);
 const grpImg=s=>GP[s]||(GP[s]=(async()=>{try{const id=await findId(s);if(id){const r=await jp('https://api.deezer.com/artist/'+id),u=r.picture_xl||r.picture_big||'';if(u)return u}}catch(e){}
 for(const q of[s+' (müzik grubu)',s+' müzik grubu',s+' (band)',s+' Turkish pop group'])for(const l of['tr','en']){const u=await wsearch(l,q,s);if(u)return u}return''})());
-async function face(c){if(c.k=='tmem'){const u=await grpImg(c.sub);if(u){c.img=u;c.grp=1}return}
+const imgOk=u=>new Promise(r=>{if(!u||/\/artist\/\//.test(u))return r(false);const i=new Image(),t=setTimeout(()=>r(false),7000);i.referrerPolicy='no-referrer';i.onload=()=>{clearTimeout(t);r(i.naturalWidth>50)};i.onerror=()=>{clearTimeout(t);r(false)};i.src=u});
+async function face(c){if(c.k=='tmem'){const u=await grpImg(c.sub);if(u&&await imgOk(u)){c.img=u;c.grp=1}return}
 if(FC[c.n]){c.img=FC[c.n];return}
-let u='';for(const t of WQ[c.n]||[c.n]){u=await wiki('tr',t)||await wiki('en',t);if(u)break}
-if(!u)u=await wsearch('tr',c.n,c.n)||await wsearch('en',c.n,c.n);
-if(!u&&MUSIC.has(c.k))u=await dzPic(c.n);
-if(!u&&c.k=='tsing'){const id=await findId(c.n);if(id){const r=await jp('https://api.deezer.com/artist/'+id);u=r.picture_big||r.picture_medium||''}}
-if(u){c.img=u;FC[c.n]=u;try{localStorage.fc3=JSON.stringify(FC)}catch(e){}}}
+const pr=[];for(const t of WQ[c.n]||[c.n])pr.push(()=>wiki('tr',t),()=>wiki('en',t));
+pr.push(()=>wsearch('tr',c.n,c.n),()=>wsearch('en',c.n,c.n));
+if(MUSIC.has(c.k))pr.push(()=>dzPic(c.n));
+if(c.k=='tsing')pr.push(async()=>{const id=await findId(c.n);if(!id)return'';const r=await jp('https://api.deezer.com/artist/'+id);return r.picture_big||r.picture_medium||''});
+for(const f of pr){let u='';try{u=await f()}catch(e){}if(u&&await imgOk(u)){c.img=u;FC[c.n]=u;try{localStorage.fc4=JSON.stringify(FC)}catch(e){}return}}}
 async function astart(){inGame=1;rv=1;bc({t:'au_load'});
 if(Object.keys(P).length<2)P.bot={n:'Bot',av:'🤖',s:0,bot:1};
 Object.values(P).forEach(p=>{p.m=AUC;p.it=[];p.s=0;p.d=0;p.w5=0});AUN=Object.keys(P).length*AUW+4;
@@ -592,7 +602,7 @@ function aBot(first){const b=P.bot;if(!b||b.it.length>=AUW||!AUs||AUs.done||AUs.
 AUs.bt=setTimeout(()=>{if(!AUs||AUs.done||AUs.fin||AUs.pass.bot||AUs.lead=='bot')return;
 const nb=AUs.bid+1+(Math.random()<.3?1:0);
 if(nb<=AUs.bl&&nb<=b.m)aBid('bot',nb);else{AUs.pass.bot=1;aUpd();aCheck()}},first?2000+Math.random()*3500:1200+Math.random()*2200)}
-function aClose(){if(!AUs||AUs.done)return;AUs.done=1;clearTimeout(AUs.tm);clearTimeout(AUs.bt);const c=AV.cs[AUs.i],w0=AUs.lead&&P[AUs.lead]?AUs.lead:null,fr=!w0,w=w0||(x=>x.length?pick(x):null)(Object.keys(P).filter(k=>P[k].it.length<AUW&&!AUs.pass[k]));if(fr)AUs.bid=0;
+function aClose(){if(!AUs||AUs.done)return;AUs.done=1;clearTimeout(AUs.tm);clearTimeout(AUs.bt);const c=AV.cs[AUs.i],w0=AUs.lead&&P[AUs.lead]?AUs.lead:null,fr=!w0,w=w0||pick(Object.keys(P).filter(k=>P[k].it.length<AUW));if(fr)AUs.bid=0;
 if(w){P[w].m-=AUs.bid;P[w].it.push({n:c.n,st:c.st});P[w].s=P[w].it.reduce((a,x)=>a+x.st,0);if(P[w].it.length>=AUW)P[w].w5=1}
 if(Object.values(P).every(p=>p.it.length>=AUW))AUs.over=1;bc({t:'au_sold',i:AUs.i,w,price:AUs.bid,fr,over:AUs.over?1:0,P});}
 function aNext(){if(!AUs)return;clearTimeout(AUs.tm);!AUs.over&&AUs.i+1<AV.cs.length?aRound(AUs.i+1):aEnd()}
@@ -658,7 +668,7 @@ await new Promise(r=>toCan(d,256,o=>{p.cut=o||d;r()}));CUTC[n]=p.cut;try{localSt
 if(me.pre==n)setPhoto(p.cut,true,n)}finally{p.busy=0;renderPres()}}
 note('Ünlülerin arka planları silindi ✅')}catch(e){note('Arka plan silme çalışmadı, orijinal fotoğraflar gösteriliyor. (İnterneti kontrol et)');if(bt)bt.style.display=''}CUTBUSY=0;paint()}
 async function loadPres(){await Promise.all(PRE.map(async n=>{if(!PS[n])PS[n]={src:'',cut:CUTC[n]||''};const p=PS[n];if(!p.src){p.src=FC[n]||'';
-if(!p.src){for(const t of WQ[n]||[n]){p.src=await wiki('tr',t)||await wiki('en',t);if(p.src)break}if(!p.src)p.src=await wsearch('tr',n,n)||await dzPic(n);if(p.src){FC[n]=p.src;try{localStorage.fc3=JSON.stringify(FC)}catch(e){}}}}
+if(!p.src){for(const t of WQ[n]||[n]){p.src=await wiki('tr',t)||await wiki('en',t);if(p.src)break}if(!p.src)p.src=await wsearch('tr',n,n)||await dzPic(n);if(p.src){FC[n]=p.src;try{localStorage.fc4=JSON.stringify(FC)}catch(e){}}}}
 renderPres()}));
 if(PRE.some(n=>PS[n].src&&!PS[n].cut)){const c=navigator.connection;if(c&&(c.saveData||c.type=='cellular')){const b=$('#cutall');if(b){b.style.display='';b.onclick=cutAll;note('Mobil veride ünlülerin arka planını silmek ~40 MB model indirir. İstersen ✂️ butonuna bas.')}}else cutAll()}}
 
