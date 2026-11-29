@@ -141,6 +141,25 @@ input{background:#120a30}input:focus{border-color:var(--b);box-shadow:0 0 0 3px 
 @keyframes pp{0%{transform:translate(-50%,0) scale(.2);opacity:0}25%{transform:translate(-50%,-20px) scale(1.2);opacity:1}100%{transform:translate(-50%,-150px) scale(1);opacity:0}}
 .cf{position:fixed;top:40%;left:50%;width:10px;height:14px;z-index:59;pointer-events:none;animation:cf 1.3s cubic-bezier(.1,.7,.3,1) forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 .lav{position:relative}.lav small{position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font-size:9px;padding:2px}.lav img{object-fit:cover}
+
+/* ===== YENİ RENKLER ===== */
+:root{--bg:#081318;--card:#10242cd9;--line:#ffffff1f;--a:#0fb5a6;--b:#f6b73c;--c:#5ad1ff;--g:#4ade80;--t:#f2f8f7;--m:#9db6bb;--on:#04181c;--grad:linear-gradient(135deg,#14b8a6,#5ad1ff)}
+body{background:radial-gradient(1000px 700px at 5% -10%,#0f4a5277,transparent),radial-gradient(900px 700px at 100% 110%,#f6b73c22,transparent),var(--bg)}
+body:before{background:#0fb5a6}body:after{background:#f6b73c;opacity:.14}
+.logo{background:linear-gradient(90deg,#f6b73c,#4ade80,#14b8a6,#5ad1ff,#f6b73c);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.eq i{background:linear-gradient(#5ad1ff,#14b8a6)}
+.panel{background:#0b1a20d9;border-color:#ffffff1a}.side{background:#0e2128cc;border-color:#ffffff1a}
+.card{background:linear-gradient(145deg,#17353f8c,#0f232b66);border-color:#ffffff22}
+.btn{box-shadow:0 10px 30px #0fb5a640}input{background:#0a161b}input:focus{border-color:var(--a);box-shadow:0 0 0 3px #0fb5a644}
+.stick{background:linear-gradient(#08131800,#0b1a20 45%)}
+.tile.on{background:linear-gradient(135deg,#0fb5a655,#5ad1ff33);border-color:var(--a)}
+.sp.you{background:#0fb5a688}.dots .on{background:var(--b)}.tiles b{background:#0b1a20}.opt:hover{background:#0fb5a622;border-color:var(--a)}
+.pts-pop{text-shadow:0 0 30px var(--a),0 6px 0 #0006}.pr:first-child{background:linear-gradient(90deg,#f6b73c26,transparent)}
+.btn.off{background:#1a272c;color:#7d9399;box-shadow:none;opacity:1;filter:none;transform:none;cursor:not-allowed}
+.av img{object-position:50% 20%}
+.hearts{display:flex;justify-content:center;gap:10px;font-size:34px;margin:2px 0 10px}.hearts .h{display:inline-block}
+.hearts .brk{animation:hb .9s ease-out both}.hearts .gone{filter:grayscale(1);opacity:.35}
+@keyframes hb{0%{transform:scale(1.6)}20%{transform:scale(1.8) rotate(-18deg)}40%{transform:scale(1.3) rotate(16deg) translateY(5px)}60%{transform:scale(1.1) rotate(-8deg)}100%{transform:scale(1);filter:grayscale(1);opacity:.35}}
 </style></head><body><div class="shell"><aside class="side" id="side"><div class="me"><div class="mav" id="mav"></div><div class="mn" id="mn"></div></div><div class="sinfo" id="sinfo"></div><div class="sidepl" id="sidepl"></div><div id="vol"><button id="vm" aria-label="Sessiz"></button><input type="range" id="vr" min="0" max="100" aria-label="Ses"></div></aside><main class="panel"><div id="app"></div></main></div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
@@ -154,7 +173,7 @@ function side(){const n=$('#mn');if(!n)return;$('#mav').innerHTML=ava({...me,img
 const hm=SST=='Ana sayfa',au=/Açık/.test(SST),lb=SST=='Lobi';
 $('#sinfo').innerHTML=(SST?`<span class=pill>${esc(SST)}</span>`:'')+(code&&!hm?`<span class=pill>🔑 ${esc(code)}</span>`:'');
 const L=hm?[]:Object.entries(P||{}).sort((a,b)=>(b[1].s||0)-(a[1].s||0));
-$('#sidepl').innerHTML=L.length?`<div class=sh>Oyuncular · ${L.length}</div>`+L.map(([id,p])=>`<div class="sp ${id==myId()?'you':''}"><span>${cw(p)}${ava(p)} ${esc(p.n)}</span><b>${lb?'':au?'$'+(p.m??0)+' · '+(p.s||0)+'★':(p.s||0)}</b></div>`).join(''):''}
+$('#sidepl').innerHTML=L.length?`<div class=sh>Oyuncular · ${L.length}</div>`+L.map(([id,p])=>`<div class="sp ${id==myId()?'you':''}"><span>${cw(p)}${ava(p)} ${esc(p.n)}</span><b>${lb?'':au?'$'+(p.m??0):(p.s||0)}</b></div>`).join(''):''}
 const ava=p=>`<span class=ava${p&&p.bg?` style="background:${esc(p.bg)}"`:''}>${p&&p.img?`<img src="${esc(p.img)}" referrerpolicy=no-referrer alt="">`:esc(p&&p.av||'🙂')}</span>`;
 const cw=p=>p&&p.hst?'👑 ':'';const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]};
 /* yazım hatasına toleranslı eşleşme */
@@ -178,6 +197,24 @@ latin:{n:'Latin',e:'💃',s:['Shakira','Luis Fonsi','Bad Bunny','Enrique Iglesia
 kpop:{n:'K-Pop',e:'🇰🇷',s:['BTS','BLACKPINK','TWICE','Stray Kids','NewJeans','EXO','SEVENTEEN','ITZY','aespa','IVE','Red Velvet','GOT7','BIGBANG','PSY','TXT','ENHYPEN','ATEEZ','MAMAMOO','G-DRAGON','IU','Jungkook','Jimin','V','Taeyeon','LE SSERAFIM','(G)I-DLE','Super Junior','SHINee','2NE1','Girls\' Generation']}};
 
 ['Perma','Barış Yüksekkaya','Zeki Arkun','Aydeed'].forEach(a=>{G.tpop.s=G.tpop.s.filter(x=>x!=a)}); /* yeni nesil isimler sadece Yeni Nesil Pop'ta */
+const ADD={
+tpop:'İrem Derici,Derya Uluğ,Gülben Ergen,Mustafa Ceceli,Murat Dalkılıç,Bilal Sonses,Melek Mosso,Tuğba Yurt,Soner Sarıkabadayı,Sinan Akçıl,Nazan Öncel,Linet,Pınar Soykan,Yalın,Gökçe,Ebru Polat,Deniz Seki,Tan Taşçı,Cem Adrian,Kıraç,Mehmet Erdem,Burak Bulut,Alişan,Özgün,Hülya Avşar,Kayahan,Sena Şener,Buray,Can Bonomo,Melike Şahin,Yaşar,Doğuş,Işın Karaca,Murat Göğebakan,Çağatay Akman,Kerimcan Durmaz,Ogeday,Ayşegül Aldinç,Mirkelam,Rafet El Roman,Candan Erçetin,Level,Murat Boz,Sezen Aksu,Ahmet Selçuk İlkan,Emrah,Selin,Elvan Günaydın,Ferhat Göçer,Hakan Altun',
+tnew:'Buray,Can Bonomo,Melike Şahin,Kerimcan Durmaz,Sena Şener,Doğuş,Ogeday,Çağatay Akman,Elif Buse Doğan,Yaşar,Kaan Boşnak,İrem Derici,Melek Mosso,Bilal Sonses,Mustafa Ceceli',
+trock:'Harun Tekin,Aylin Aslım,Baba Zula,Pentagram,Ogün Sanlısoy,Gökhan Kırdar,Almora,Birsen Tezer,Vega,Yaşar,Kenan Doğulu,Mazhar Alanson,Fikret Kızılok,Selda Bağcan,Ayna,Sakin,Dolu Kadehi Ters Tut,Gevende,Hayalet,Karakedi',
+arab:'Gülden Karaböcek,Neşe Karaböcek,Nur Yoldaş,Hüseyin Kağıt,Çelik,Yeşim Salkım,Kubat,Sevcan Orhan,Emel Müftüoğlu,İzzet Yıldızhan,Murat Göğebakan,Sinan Özen,Hakan Taşıyan,Ayten Rasul,Cengiz Özkan,Yılmaz Çelik,Oğuz Aksaç,Kemal Doğulu,Yıldız Tilbe,Ebru Yaşar',
+trap:'Cakal,Patron,Lil Zey,Hidra,Joker,Kamufle,Fuat Ergin,Bege,Yener Çevik,Muti,Ceg,Ezhel,Lvbel C5,Defkhan,Sokrat St,Esmer,Eypio,Rap Anıl',
+halk:'Ali Kınık,Özay Gönlüm,Mahmut Tuncer,Hasret Gültekin,Ferdi Özbeğen,Esin Afşar,Aysun Gültekin,Nesrin Sipahi,Mazlum Çimen,Hakkı Bulut,Musa Eroğlu,Barış Manço,Cem Karaca,Ayten Alpman,Hümeyra,Ahmet Kaya,Yeni Türkü,Çiğdem Tunç,Sevda Ertuğ',
+nost:'Alişan,Gülben Ergen,Çelik,Yeliz,Burcu Güneş,Kayahan,Barış Akarsu,Ahmet Selçuk İlkan,Nazan Öncel,Seden Gürel,Ayşe Hatun Önal,Mehmet Erdem,Hakan Altun,Cenk Eren,Çağla,Gülşen,Hande Yener,Bülent Ersoy,İzel',
+ypop:'Bebe Rexha,Meghan Trainor,Ellie Goulding,Jason Derulo,Rita Ora,Anne-Marie,Tate McRae,Benson Boone,Chappell Roan,Gracie Abrams,Tones And I,Lizzo,Troye Sivan,Niall Horan,Louis Tomlinson,Liam Payne,Pink,Kelly Clarkson,Christina Aguilera,Avril Lavigne,Jessie J,Ava Max,Zara Larsson,Michael Bublé,John Legend,Alicia Keys,Taylor Swift,Charli XCX,Ellie Goulding,Imagine Dragons',
+yrock:'The Strokes,Kings of Leon,Paramore,My Chemical Romance,Blink-182,The Cure,The Smiths,Bring Me The Horizon,Slipknot,Rammstein,Iron Maiden,Black Sabbath,The Who,The Doors,Dire Straits,Eagles,Fleetwood Mac,Kiss,Def Leppard,Three Days Grace,Papa Roach,Sum 41,Placebo,Weezer,Måneskin,Thirty Seconds To Mars,OneRepublic,Gorillaz,Franz Ferdinand,Kaiser Chiefs',
+yrap:'Mac Miller,Lil Baby,DaBaby,Roddy Ricch,Polo G,Lil Durk,Gunna,NF,Machine Gun Kelly,Wiz Khalifa,Big Sean,Childish Gambino,Outkast,Run-DMC,Public Enemy,Wu-Tang Clan,Busta Rhymes,DMX,T.I.,Rick Ross,Missy Elliott,Lauryn Hill,Kid Cudi,Playboi Carti,Metro Boomin,Lil Tecca,Fat Joe,Flo Rida,Pitbull,Sean Paul',
+dance:'Kungs,ZHU,Gryffin,Illenium,Porter Robinson,Odesza,Flume,RÜFÜS DU SOL,Jax Jones,Joel Corry,Purple Disco Machine,Eric Prydz,Paul van Dyk,Ferry Corsten,Above & Beyond,Oliver Heldens,Sam Feldt,Dimitri Vegas & Like Mike,R3HAB,Nicky Romero,Fatboy Slim,The Prodigy,The Chemical Brothers,Moby,Faithless,Basement Jaxx,Jax Jones,Purple Disco Machine',
+r80:'Queen,Dire Straits,Eagles,Fleetwood Mac,Kate Bush,Blondie,Culture Club,Wham!,Simply Red,Sade,Lionel Richie,Billy Idol,Survivor,Foreigner,Toto,Journey,Bonnie Tyler,Kylie Minogue,Spandau Ballet,Roxette,Ace of Base,Aqua,Haddaway,Snap!,Dr. Alban,La Bouche,Corona,Vengaboys,Eiffel 65,Savage Garden',
+latin:'Rauw Alejandro,Feid,Myke Towers,Natti Natasha,Chayanne,Alejandro Sanz,Juan Luis Guerra,Jesse & Joy,CNCO,Reik,Prince Royce,Farruko,Anuel AA,Sech,Black Eyed Peas,Gente de Zona,Don Omar,Tito El Bambino,Christian Nodal,Maná',
+kpop:'Kep1er,NCT 127,NCT DREAM,TOMORROW X TOGETHER,THE BOYZ,MONSTA X,Apink,Wonder Girls,f(x),Sunmi,HYUNA,CL,Zico,Dean,Crush,Jay Park,Rain,BoA,Lisa,Rosé,Jennie,Jisoo,Suga,RM,J-Hope'};
+for(const k in ADD)G[k].s=[...new Set(G[k].s.concat(ADD[k].split(',').map(x=>x.trim())))];
+G.tpop.s=G.tpop.s.filter(a=>!['Perma','Barış Yüksekkaya','Zeki Arkun','Aydeed'].includes(a));
+
 /* ---- 15 oyun ---- */
 const M={
 heardle:{n:'Heardle',e:'🎧',d:'Süre uzadıkça ipucu artar',k:'aud',st:[1,2,4,7,11,16],s:0},
@@ -258,20 +295,21 @@ return out}
 const bal=P0=>{const g={};P0.forEach(t=>(g[t.g||'']=g[t.g||'']||[]).push(t));const ls=shuf(Object.keys(g)).map(k=>spread(g[k])),o=[];for(let i=0;ls.some(l=>i<l.length);i++)ls.forEach(l=>l[i]&&o.push(l[i]));return o};
 const spread=T=>{const S=new Set(SEEN),g={},o=[];T.forEach(t=>{(g[t.a]=g[t.a]||[]).push(t);t.k=(t.pi||0)+Math.random()*4+(S.has(t.id)?100:0)});Object.values(g).forEach(a=>a.sort((x,y)=>x.k-y.k).forEach((t,i)=>{t.o=i+Math.random()+(S.has(t.id)?50:0);o.push(t)}));return o.sort((x,y)=>x.o-y.o)};
 const opts=(T,tr,f)=>{const o=[tr[f]];for(const x of shuf(T))if(x[f]&&!o.includes(x[f])){o.push(x[f]);if(o.length>3)break}return shuf(o)};
+const fbm=()=>{const ok=['ad','heardle','rast','son','derin','sincap'],s=cfg.m.includes('karma')?['ad','heardle','rast','son']:cfg.m.filter(x=>ok.includes(x));return s.length?pick(s):'ad'};
 function mk(pool,c){const T=bal(pool),ids=Object.keys(M).slice(0,-1),qs=[],used=new Set();let la='';
 for(let k=0;k<c.n;k++){let m=pick(c.m);if(m=='karma')m=pick(ids);const cv=['blur','tile','album'].includes(m);
 const okx=x=>!used.has(x)&&(!cv||x.ia)&&(m!='sanatci'||!x.du),tr=T.find(x=>okx(x)&&x.a!=la)||T.find(okx)||T.find(x=>!used.has(x));used.add(tr);la=tr.a;
-if(cv&&!tr.ia||(m=='ana'||m=='adam')&&!/[a-z]{3}/.test(norm(tr.t)))m='ad';
+if(cv&&!tr.ia||(m=='ana'||m=='adam')&&!/[a-z]{3}/.test(norm(tr.t)))m=fbm();
 const q={m,tr,rs:rnd(16),sw:rnd(2)};
 if(m=='eski'){q.t2=T.find(x=>x!=tr&&!used.has(x))||T.find(x=>x!=tr);used.add(q.t2)}
 if(m=='ana')q.sc=tr.t.toLocaleUpperCase('tr').split(' ').map(w=>{let s=w;for(let i=0;i<6&&s==w&&w.length>1;i++)s=shuf(w.split('')).join('');return s}).join(' ');
 qs.push(q)}return qs}
 function setOpts(qs,T){qs.forEach(q=>{const tr=q.tr;
-if(q.m=='sanatci'&&(tr.du||new Set(T.map(x=>x.a)).size<4))q.m='ad';
-if(q.m=='yil'&&(!tr.y||tr.y<1960||tr.y>2026))q.m='ad';
-if(q.m=='eski'&&!(tr.y&&q.t2&&q.t2.y&&Math.abs(tr.y-q.t2.y)>1))q.m=tr.y>=1960&&tr.y<=2026?'yil':'ad';
+if(q.m=='sanatci'&&(tr.du||new Set(T.map(x=>x.a)).size<4))q.m=fbm();
+if(q.m=='yil'&&(!tr.y||tr.y<1960||tr.y>2026))q.m=fbm();
+if(q.m=='eski'&&!(tr.y&&q.t2&&q.t2.y&&Math.abs(tr.y-q.t2.y)>1))q.m=(tr.y>=1960&&tr.y<=2026&&(cfg.m.includes('yil')||cfg.m.includes('karma')))?'yil':fbm();
 if(q.m=='ad')q.o=opts(T,tr,'t');if(q.m=='sanatci')q.o=opts(T,tr,'a');
-if(q.m=='album'){const o=[{k:tr.al,i:tr.i}];for(const x of shuf(T))if(x.ia&&!o.some(y=>norm(y.k)==norm(x.al))){o.push({k:x.al,i:x.i});if(o.length>3)break}q.o=shuf(o);if(q.o.length<3){q.m='ad';q.o=opts(T,tr,'t')}}})}
+if(q.m=='album'){const o=[{k:tr.al,i:tr.i}];for(const x of shuf(T))if(x.ia&&!o.some(y=>norm(y.k)==norm(x.al))){o.push({k:x.al,i:x.i});if(o.length>3)break}q.o=shuf(o);if(q.o.length<3){q.m=fbm();q.o=opts(T,tr,'t')}}})}
 async function oldPick(qs,T){const used=new Set(qs.flatMap(q=>[q.tr,q.t2].filter(Boolean)));
 for(const q of qs.filter(q=>q.m=='yil')){const c=shuf(T.filter(x=>!used.has(x))).slice(0,5);await years(c.map(x=>({tr:x})));const ok=c.concat(q.tr).filter(x=>x.y>=1960&&x.y<=2026).sort((a,b)=>a.y-b.y);if(ok.length){const w=ok[rnd(Math.min(3,ok.length))];if(w!=q.tr){q.tr=w;used.add(w)}}}}
 async function years(qs){const ts=new Map();qs.forEach(q=>{ts.set(q.tr.id,q.tr);if(q.t2)ts.set(q.t2.id,q.t2)});
@@ -307,7 +345,7 @@ function hrecv(d,id){
 if(d.t=='au_bid'||d.t=='au_pass')return aRecv(d,id);
 if(d.t=='join'){if(inGame){conns[id].send({t:'busy'});return}P[id]={n:d.n,av:d.av,img:String(d.img||'').slice(0,40000),bg:String(d.bg||'').slice(0,40),s:0};bc({t:'lobby',P,cfg})}
 if(d.t=='ans'&&inGame&&P[id]&&!P[id].d){const p=P[id];p.d=1;p.s+=d.pts;p.l=d.pts;chk()}}
-async function start(){if(cfg.mode=='auction')return astart();inGame=1;bc({t:'load'});const pool=await build(),miss=[...MISS].filter(n=>cfg.ar.includes(n));
+async function start(){if(cfg.mode=='auction'?!cfg.ac.length:(!cfg.m.length||(!cfg.g.length&&!cfg.ar.length)))return;if(cfg.mode=='auction')return astart();inGame=1;bc({t:'load'});const pool=await build(),miss=[...MISS].filter(n=>cfg.ar.includes(n));
 if(pool.length<cfg.n+4){inGame=0;alert((miss.length?'Deezer üzerinde önizlemeli şarkısı bulunamayan: '+miss.join(', ')+'\n\n':'')+'Yeterli şarkı bulunamadı. Daha fazla sanatçı/tür seç veya tur sayısını azalt. (İnternet bağlantını da kontrol et.)');return bc({t:'lobby',P,cfg})}
 if(miss.length)alert('Şu sanatçıların Deezer üzerinde önizlemeli şarkısı bulunamadı, bu oyunda atlandı: '+miss.join(', '));
 Object.values(P).forEach(p=>p.s=0);const q=mk(pool,cfg);await years(q);await oldPick(q,pool);setOpts(q,pool);q.forEach(x=>{SEEN.push(x.tr.id);if(x.m=='eski'&&x.t2)SEEN.push(x.t2.id)});SEEN=SEEN.slice(-300);try{localStorage.seen2=JSON.stringify(SEEN)}catch(e){}bc({t:'start',qs:q});nxt(0)}
@@ -344,7 +382,7 @@ profInit();
 $('#nm').oninput=e=>{me.n=e.target.value.trim();side()};
 const sv=()=>{me.n=$('#nm').value.trim()||'Misafir'+(100+rnd(900));try{localStorage.n=me.n;localStorage.av=me.av}catch(e){}persist()};
 $('#solo').onclick=()=>{sv();mkHost(0)};$('#mkr').onclick=()=>{sv();mkHost(1)};$('#jn').onclick=()=>{sv();join($('#cd').value.trim().toUpperCase())}}
-function lobby(){const ed=host,y=scrollY,ro=ed?'':'ro';
+function lobby(){const ed=host,y=scrollY,ro=ed?'':'ro',gs0=$('#acg')?$('#acg').scrollTop:0,miss=cfg.mode=='auction'?(cfg.ac.length?'':'ünlü kategorisi'):(!cfg.g.length&&!cfg.ar.length?'müzik türü veya sanatçı':!cfg.m.length?'oyun modu':'');
 scr(`<div class=logo style="font-size:32px">🎵 Lobi</div>`+(code?`<div class=card><div class="c m">ODA KODU</div><div class=code>${code}</div><button class="btn ghost" id=cp>🔗 Davet linkini kopyala</button></div>`:'')+
 `<div class=lobpl><h2>Oyuncular · ${Object.keys(P).length}</h2><div class=pls>${Object.values(P).map(p=>`<span>${cw(p)}${ava(p)} ${esc(p.n)}</span>`).join('')}</div></div>
 <div class="${ro}"><div class=card><h2>Oyun türü</h2><div class=seg><button class="${cfg.mode!='auction'?'on':''}" data-gm="quiz">🎵 Müzik Quiz</button><button class="${cfg.mode=='auction'?'on':''}" data-gm="auction">💸 Açık Arttırma</button></div></div>${cfg.mode=='auction'?auSet():`<div class=jump><button id=jg>🎮 Oyunlara atla ⬇</button></div><div class=card><h2><b>1</b> Müzik türleri</h2><div class=grid>${Object.entries(G).map(([k,g])=>`<button class="tile ${cfg.g.includes(k)?'on':''}" data-g="${k}"><span class=e>${g.e}</span><b>${g.n}</b></button>`).join('')}</div></div>
@@ -355,16 +393,16 @@ scr(`<div class=logo style="font-size:32px">🎵 Lobi</div>`+(code?`<div class=c
 ${cfg.ar.length?`<p class=m style="margin:14px 0 4px">Seçilenler · ${cfg.ar.length}</p><div>${cfg.ar.map(a=>`<button class="chip on" data-r="${esc(a)}">${esc(a)} ✕</button>`).join('')}</div><button class="btn ghost" id=ac style="margin-top:8px;padding:10px">Seçimi temizle</button>`:''}</div>
 <div class=card id=gms><h2><b>3</b> Oyunlar</h2><div class=grid>${Object.entries(M).map(([k,g])=>`<button class="tile ${cfg.m.includes(k)?'on':''}" data-m="${k}"><span class=e>${g.e}</span><b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div></div>
 <div class=card><h2><b>4</b> Tur sayısı</h2><div class=seg>${[5,10,15,20].map(n=>`<button class="${cfg.n==n?'on':''}" data-n="${n}">${n}</button>`).join('')}</div></div>`}</div>
-<div class=stick>${ed?'<button class=btn id=go style="font-size:18px">▶ Oyunu Başlat</button>':'<p class="c m">Ayarları oda sahibi seçer, oyun otomatik başlar…</p>'}<div style="height:8px"></div><button class="btn ghost" id=hm style="padding:10px">Çık</button></div>`,'Lobi');scrollTo(0,y);
+<div class=stick>${ed?(miss?`<button class="btn off" id=go disabled style="font-size:18px">Lütfen en az bir tanesini seçin<small>Eksik: ${miss}</small></button>`:'<button class=btn id=go style="font-size:18px">▶ Oyunu Başlat</button>'):'<p class="c m">Ayarları oda sahibi seçer, oyun otomatik başlar…</p>'}<div style="height:8px"></div><button class="btn ghost" id=hm style="padding:10px">Çık</button></div>`,'Lobi');scrollTo(0,y);if($('#acg'))$('#acg').scrollTop=gs0;
 if(code)$('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href.split('#')[0]+'#'+code);$('#cp').textContent='✅ Kopyalandı'};
 $('#hm').onclick=home;if(!ed)return;
 const up=()=>bc({t:'lobby',P,cfg}),sel=(a,v)=>{const i=a.indexOf(v);if(i<0)a.push(v);else if(a.length>1)a.splice(i,1);up()},tg=(a,v)=>{const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);up()};
-$$('[data-g]').forEach(b=>b.onclick=()=>sel(cfg.g,b.dataset.g));$$('[data-m]').forEach(b=>b.onclick=()=>sel(cfg.m,b.dataset.m));
+$$('[data-g]').forEach(b=>b.onclick=()=>tg(cfg.g,b.dataset.g));$$('[data-m]').forEach(b=>b.onclick=()=>{const v=b.dataset.m;if(v=='karma'){cfg.m=cfg.m.includes('karma')?[]:['karma'];up()}else{cfg.m=cfg.m.filter(x=>x!='karma');tg(cfg.m,v)}});
 $$('[data-t]').forEach(b=>b.onclick=()=>{atab=b.dataset.t;lobby()});$$('[data-r]').forEach(b=>b.onclick=()=>tg(cfg.ar,b.dataset.r));
 const add=()=>{const v=$('#ai').value.trim();if(v&&!cfg.ar.includes(v)){cfg.ar.push(v);up()}};if($('#ab')){$('#ab').onclick=add;$('#ai').onkeydown=e=>{if(e.key=='Enter')add()}}; /* açık arttırmada bu alanlar yok; null hatası sonraki tüm tıklamaları (Başlat dahil) öldürüyordu */
 if($('#ac'))$('#ac').onclick=()=>{cfg.ar=[];up()};
 if($('#jg'))$('#jg').onclick=()=>$('#gms').scrollIntoView({behavior:'smooth',block:'start'});
-$$('[data-n]').forEach(b=>b.onclick=()=>{cfg.n=+b.dataset.n;up()});$$('[data-gm]').forEach(b=>b.onclick=()=>{cfg.mode=b.dataset.gm;up()});$$('[data-ac]').forEach(b=>b.onclick=()=>sel(cfg.ac,b.dataset.ac));if($('#acq')){$('#acq').oninput=e=>{const q=norm(e.target.value);$$('[data-ac]').forEach(b=>b.style.display=norm(b.textContent).includes(q)?'':'none')};$('#acall').onclick=()=>{cfg.ac=Object.keys(CE);up()};$('#acr').onclick=()=>{cfg.ac=shuf(Object.keys(CE)).slice(0,5);up()}}if($('#go'))$('#go').onclick=start}
+$$('[data-n]').forEach(b=>b.onclick=()=>{cfg.n=+b.dataset.n;up()});$$('[data-gm]').forEach(b=>b.onclick=()=>{cfg.mode=b.dataset.gm;up()});$$('[data-ac]').forEach(b=>b.onclick=()=>tg(cfg.ac,b.dataset.ac));if($('#acq')){const f0=()=>{const q=norm(AQ);$$('[data-ac]').forEach(b=>b.style.display=norm(b.textContent).includes(q)?'':'none')};f0();$('#acq').oninput=e=>{AQ=e.target.value;f0()};$('#acall').onclick=()=>{cfg.ac=cfg.ac.length>=Object.keys(CE).length?[]:Object.keys(CE);up()};$('#acr').onclick=()=>{cfg.ac=shuf(Object.keys(CE)).slice(0,5);up()}}if($('#go')&&!miss)$('#go').onclick=start}
 
 /* ---- Oyun ---- */
 const gin=ph=>`<div class=row><input id=gi placeholder="${ph}" autocomplete=off autocapitalize=off spellcheck=false><button class=btn id=gb>Tahmin</button></div>`;
@@ -378,10 +416,10 @@ setTimeout(()=>{const r=$('#rg');if(r){r.style.transition=`stroke-dashoffset ${Q
 tint=setInterval(()=>{const n=$('#tn');if(n)n.textContent=Math.max(0,QT-Math.round((Date.now()-L.t0)/1000))},500);
 const S=h=>$('#st').innerHTML=h;
 if(m.k=='aud'){const go=()=>play(t.p,m.s=='r'?q.rs:m.s,m.st[L.st],m.rate||1,m.pf);
-S(`<div class=vin></div><button class=play id=pl></button><div class=dots id=ds></div><p class=hint>Şarkının adını yaz</p>${gin('Şarkı adı…')}<button class="btn ghost sk" id=sk>⏭ Pas · sonraki ipucu</button>`);
+S(`<div class=vin></div><button class=play id=pl></button><div class=dots id=ds></div>${m.pf?'<div class=hearts id=hr></div>':''}<p class=hint>Şarkının adını yaz</p>${gin('Şarkı adı…')}<button class="btn ghost sk" id=sk>⏭ Pas · sonraki ipucu</button>`);
 const u=()=>{$('#ds').innerHTML=m.st.map((_,j)=>`<span class="${j<=L.st?'on':''}"></span>`).join('');$('#pl').textContent=`▶ Çal · ${m.st[L.st]} sn`};
-const wr=()=>{L.w++;if(m.pf){if(L.w>=3)fin(0,'Hakların bitti');else{$('#gi').placeholder='Yanlış! Kalan hak: '+(3-L.w);$('#gi').focus()}return}if(L.st<m.st.length-1){L.st++;u();go()}else fin(0,'Hakların bitti')};
-u();go();$('#pl').onclick=go;$('#sk').onclick=wr;gw(v=>ok(v)?fin(pts(),'Doğru!'):wr())}
+const hr=()=>{const h=$('#hr');if(h)h.innerHTML=[0,1,2].map(i=>i<L.w?'<span class="h '+(i==L.w-1?'brk':'gone')+'">💔</span>':'<span class=h>❤️</span>').join('')};const wr=()=>{L.w++;if(m.pf){hr();shk();if(L.w>=3)setTimeout(()=>fin(0,'Hakların bitti'),900);else{$('#gi').placeholder='Yanlış! Kalan hak: '+(3-L.w);$('#gi').focus()}return}if(L.st<m.st.length-1){L.st++;u();go()}else fin(0,'Hakların bitti')};
+u();hr();go();$('#pl').onclick=go;$('#sk').onclick=wr;gw(v=>ok(v)?fin(pts(),'Doğru!'):wr())}
 else if(m.k=='vis'){const bl=[30,22,15,9,5,2],tl=shuf([...Array(64).keys()]),bq=q.m=='blur';
 S(`<div class=cw><img id=im src="${esc(t.i)}">${bq?'':'<div class=tiles>'+'<b></b>'.repeat(64)+'</div>'}</div><p class=hint>Bu hangi albümün kapağı? Albüm adını yaz</p>${gin('Albüm adı…')}<button class="btn ghost sk" id=sk>⏭ Pas · ipucu aç</button>`);
 const rv_=()=>{if(bq)$('#im').style.filter=`blur(${bl[Math.min(L.w,5)]}px)`;else $$('.tiles b').forEach((b,j)=>{if(tl.indexOf(j)<4+5*L.w)b.style.opacity=0})};
@@ -404,13 +442,13 @@ open=()=>[...W].some(x=>isL(x)&&!L.g.has(nz(x))),
 guess=c=>{c=nz(String(c).toLocaleUpperCase('tr'));if(L.d||!KB.includes(c)||L.g.has(c))return;L.g.add(c);if(![...W].some(x=>nz(x)==c))L.w++;if(!open())return fin(pts(),'Doğru!');if(L.w>=6)return fin(0,'Asıldın!');draw()},
 draw=()=>{S(`<div class=c style="font-size:24px">${'❤️'.repeat(6-L.w)}${'🖤'.repeat(L.w)}</div><div class=wd>${esc([...W].map(c=>isL(c)&&!L.g.has(nz(c))?'_':c).join(' '))}</div><button class=play id=pl>▶ Çal</button><div class=kb>${KB.map(c=>`<button ${L.g.has(c)?'disabled':''}>${c}</button>`).join('')}</div><p class=hint>⌨️ Klavyeden de yazabilirsin (Türkçe harfler dahil)</p>`);$('#pl').onclick=()=>play(t.p);$$('.kb button').forEach(b=>b.onclick=()=>guess(b.textContent))};L.key=guess;draw()}}
 function rrev(m){stopAu();clearInterval(tint);L.d=1;P=m.P;const q=qs[m.i],t=q.m=='eski'&&q.t2&&q.t2.y<q.tr.y?q.t2:q.tr,r=$('#rg');if(r)r.style.transition='none';
-$('#st').innerHTML=`${q.m=='eski'?'<p class="c m">⏪ Daha eski olan şarkı</p>':''}<img class=cv src="${esc(t.i)}"><h3 class=c>${esc(t.t)}</h3><p class="c m" style="margin:0 0 12px">${esc(t.a)}${t.y?' · '+t.y:''}${t.al?'<br>💿 '+esc(t.al):''}</p>`+(host?'<button class="btn ghost" id=nx>⏭ Sonraki tur</button>':'<p class="c m">👑 Sonraki turu oda sahibi başlatır…</p>');
+$('#st').innerHTML=`${q.m=='eski'?'<p class="c m">⏪ Daha eski olan şarkı</p>':''}<img class=cv src="${esc(t.i)}"><h3 class=c>${esc(t.t)}</h3><p class="c m" style="margin:0 0 12px">${esc(t.a)}${t.y?' · '+t.y:''}${t.al?'<br>💿 '+esc(t.al):''}</p>${q.m=='eski'&&q.t2?(o=>`<p class="c m">🎵 Diğer şarkı: <b>${esc(o.t)}</b> – ${esc(o.a)}${o.y?' · '+o.y:''}</p>`)(t==q.tr?q.t2:q.tr):''}`+(host?'<button class="btn ghost" id=nx>⏭ Sonraki tur</button>':'<p class="c m">👑 Sonraki turu oda sahibi başlatır…</p>');
 $('#sb').innerHTML=rank(1);if(host)$('#nx').onclick=()=>{clearTimeout(tmr);nxt(cur+1)};play(t.p,0,7);side()}
 function rend(){stopAu();const r=Object.values(P).sort((a,b)=>b.s-a.s);
 scr(`<div class=logo>🏆 Sonuçlar</div><p class=sub>${ava(r[0])} ${esc(r[0].n)} kazandı!</p><div class=card>${rank(0)}</div>`+(host?'<button class=btn id=bk>↩ Lobiye dön</button>':'<p class="c m">Oda sahibi lobiye dönünce devam edebilirsiniz…</p>')+'<div style="height:10px"></div><button class="btn ghost" id=hm>Ana sayfa</button>','Sonuçlar');
 if(host)$('#bk').onclick=()=>bc({t:'lobby',P,cfg});$('#hm').onclick=home}
 /* ---- Açık Arttırma ---- */
-const AUC=20,AUW=5,AUT0=14,AUT1=7;let AUN=10;
+const AUC=20,AUW=5,AUT0=14,AUT1=7;let AUN=10,AQ='';
 const CE={
 tsing:{n:'Türk Ünlüler',d:'Şarkıcılar',e:'🎤',l:[
 ['Tarkan','Pop',5],['Sezen Aksu','Pop',5],['Ajda Pekkan','Pop',5],['Barış Manço','Rock',5],['Müslüm Gürses','Arabesk',5],['İbrahim Tatlıses','Arabesk',5],['Zeki Müren','Sanat Müziği',5],['Bülent Ersoy','Sanat Müziği',5],
@@ -503,19 +541,18 @@ const myId=()=>host?'host':(peer&&peer.id),stars=n=>'★'.repeat(n)+'☆'.repeat
 ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('tr'),
 aSend=o=>host?hrecv(o,'host'):hc.send(o),
 avt=c=>`<div class=av>${esc(ini(c.n))}${c.img?`<img src="${esc(c.img)}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`,
-plist=()=>Object.entries(P).map(([id,p])=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div class=pr style="border:0;padding:4px"><span>${cw(p)}${ava(p)} ${esc(p.n)}${id==myId()?' <small style="color:var(--m)">(sen)</small>':''}</span><b>$${p.m}</b></div><div>${(p.it||[]).map(x=>`<span class=chip>${esc(x.n)} ${'★'.repeat(x.st)}</span>`).join('')}</div></div>`).join('');
-const auSet=()=>`<div class=card><h2><b>1</b> Ünlü kategorisi · ${Object.keys(CE).length}</h2><div class=row style="margin-bottom:10px"><input id=acq placeholder="Kategori ara…"><button class="btn ghost" id=acall style="width:auto">Hepsi</button><button class="btn ghost" id=acr style="width:auto">🎲 5</button></div><div class=grid style="max-height:430px;overflow:auto;padding:4px">${Object.entries(CE).map(([k,g])=>`<button class="tile ${cfg.ac.includes(k)?'on':''}" data-ac="${k}"><span class=e>${g.e}</span><b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div></div>
-<div class=card><b>Nasıl oynanır?</b><p class=m style="margin:8px 0 0">Herkes <b>$${AUC}</b> ile başlar. Oyuncu başına ${AUW} + 4 yedek ünlü sırayla açık arttırmaya çıkar. Teklifi yükselt, rakip pas geçerse ya da süre dolarsa en yüksek teklifi veren alır ve parasını öder. Her ünlü yıldızı kadar puan kazandırır. <b>${AUW} isme</b> ulaşan oyuncu artık teklif veremez, sıradaki ünlüler diğerlerine gider. Herkes ${AUW} isme ulaşınca oyun biter; en çok yıldızı toplayan kazanır, eşitlikte kalan para bakılır. Tek başına başlarsan rakibin 🤖 Bot olur.</p></div>`;
+plist=()=>`<div class=card style="padding:8px 14px;margin:0">`+Object.entries(P).map(([id,p])=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)"><div class=pr style="border:0;padding:2px"><span>${cw(p)}${ava(p)} ${esc(p.n)}${id==myId()?' <small style="color:var(--m)">(sen)</small>':''}</span><span class=m style="flex:none;font-size:14px">${(p.it||[]).length}/${AUW}</span><b>$${p.m}</b></div><div>${(p.it||[]).map(x=>`<span class=chip>${esc(x.n)}</span>`).join('')}</div></div>`).join('')+`</div>`;
+const auSet=()=>{const n=Object.keys(CE).length,all=cfg.ac.length>=n;return `<div class=card><h2><b>1</b> Ünlü kategorileri · ${cfg.ac.length}/${n}</h2><div class=row style="margin-bottom:10px"><input id=acq value="${esc(AQ)}" placeholder="Kategori ara…"><button class="btn ghost" id=acall style="width:auto">${all?'Hepsini iptal et':'Hepsi'}</button><button class="btn ghost" id=acr style="width:auto">🎲 5</button></div><div id=acg style="max-height:320px;overflow:auto">${Object.entries(CE).map(([k,g])=>`<button class="chip ${cfg.ac.includes(k)?'on':''}" data-ac="${k}">${g.e} ${g.n}</button>`).join('')}</div></div><details class=card><summary style="cursor:pointer"><b>Nasıl oynanır?</b></summary><p class=m style="margin:8px 0 0">Herkes <b>$${AUC}</b> ile başlar. Sırayla çıkan ünlülere teklif ver; rakip pas geçerse ya da süre dolarsa en yüksek teklif alır. ${AUW} ünlüye ulaşan oyuncu teklif veremez. Ünlülerin gizli bir popülerlik puanı var, toplamı en yüksek olan kazanır. Tek başına oynarsan rakibin 🤖 Bot olur.</p></details>`};
 
 /* Ünlü fotoğrafı: Wikipedia (sayfa + arama) → Deezer sanatçı resmi → (üyeler için) grubun resmi. Resimsiz ünlü çıkmasın diye eksikler yenisiyle değişir */
-const FC={};try{Object.assign(FC,JSON.parse(localStorage.fc2||'{}'))}catch(e){}
+const FC={};try{Object.assign(FC,JSON.parse(localStorage.fc3||'{}'))}catch(e){}
 const BIO=/karakter|character|fictional|futbolcu|footballer|athlete|sporcu|basketbolcu|basketball|tennis|boxer|sprinter|driver|swimmer|golfer|komedyen|comedian|yazar|writer|youtuber|streamer|internet|mitoloji|mytholog|god|goddess|tanrı|video game|anime|manga|cartoon|çizgi|superhero|süper kahraman|film|series|dizi|sultan|emperor|physicist|scientist|bilim|inventor|queen|king|general|poet|şair|president|architect|mimar|DJ|producer|sunucu|presenter|model|hero|villain|mouse|duck|detective|wizard|pirate|şarkıcı|rapçi|müzisyen|besteci|söz yazarı|solist|grup|oyuncu|sanatçı|singer|rapper|musician|songwriter|vocalist|band|actor|actress|dancer|idol/i,
 tm=(t,n)=>{const a=norm(t),b=norm(n);return a==b||a.startsWith(b+' ')||b.split(' ').every(w=>a.includes(w))||lev(a,b)<=Math.max(1,Math.floor(b.length/6))},
 WQ={'Ceza':['Ceza (rapçi)','Ceza (rapper)'],'Hadise':['Hadise Açıkgöz','Hadise'],'Mero':['Mero (rapçi)'],'Sıla':['Sıla Gençoğlu'],'Edis':['Edis (şarkıcı)'],'Simge':['Simge Sağın'],'Tarkan':['Tarkan Tevetoğlu','Tarkan']};
 async function wiki(lang,t){try{const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t.replace(/ /g,'_'))}?redirect=true`);if(!r.ok)return'';const d=await r.json();
-if(d.type=='disambiguation'||!d.thumbnail)return'';if(!tm(d.title||'',t.replace(/ \(.*\)$/,'')))return'';if(!BIO.test((d.description||'')+' '+(d.extract||'')))return'';return d.thumbnail.source.replace(/\/\d+px-/,'/500px-')}catch(e){return''}}
+if(d.type=='disambiguation'||!d.thumbnail||/logo|flag|map|signature|seal|\.svg|icon|coat_of/i.test(d.thumbnail.source))return'';if(!tm(d.title||'',t.replace(/ \(.*\)$/,'')))return'';if(!BIO.test((d.description||'')+' '+(d.extract||'')))return'';return d.thumbnail.source.replace(/\/\d+px-/,'/500px-')}catch(e){return''}}
 async function wsearch(lang,q,name){try{const r=await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=6&gsrsearch=${encodeURIComponent(q)}&prop=pageimages|description&piprop=thumbnail&pithumbsize=500`);
-const d=await r.json(),ps=Object.values((d.query||{}).pages||{}).sort((a,b)=>a.index-b.index);for(const p of ps)if(p.thumbnail&&tm(p.title,name)&&BIO.test(p.description||''))return p.thumbnail.source;return''}catch(e){return''}}
+const d=await r.json(),ps=Object.values((d.query||{}).pages||{}).sort((a,b)=>a.index-b.index);for(const p of ps)if(p.thumbnail&&!/logo|flag|map|signature|seal|\.svg|icon/i.test(p.thumbnail.source)&&tm(p.title,name)&&BIO.test(p.description||''))return p.thumbnail.source;return''}catch(e){return''}}
 async function dzPic(name){try{const r=await jp('https://api.deezer.com/search/artist?limit=5&q='+encodeURIComponent(name)),a=(r.data||[]).find(x=>norm(x.name)==norm(name));return a?(a.picture_big||a.picture_medium||''):''}catch(e){return''}}
 const GP={},MUSIC=new Set(['tsing','trock','yrock','ypop','trap','yrap','kpop','dj','halk','diva','erk','bandlar','popg','kgrup','latin2','arab','nost','yeni','besteci']);
 const grpImg=s=>GP[s]||(GP[s]=(async()=>{try{const id=await findId(s);if(id){const r=await jp('https://api.deezer.com/artist/'+id),u=r.picture_xl||r.picture_big||'';if(u)return u}}catch(e){}
@@ -526,7 +563,7 @@ let u='';for(const t of WQ[c.n]||[c.n]){u=await wiki('tr',t)||await wiki('en',t)
 if(!u)u=await wsearch('tr',c.n,c.n)||await wsearch('en',c.n,c.n);
 if(!u&&MUSIC.has(c.k))u=await dzPic(c.n);
 if(!u&&c.k=='tsing'){const id=await findId(c.n);if(id){const r=await jp('https://api.deezer.com/artist/'+id);u=r.picture_big||r.picture_medium||''}}
-if(u){c.img=u;FC[c.n]=u;try{localStorage.fc2=JSON.stringify(FC)}catch(e){}}}
+if(u){c.img=u;FC[c.n]=u;try{localStorage.fc3=JSON.stringify(FC)}catch(e){}}}
 async function astart(){inGame=1;rv=1;bc({t:'au_load'});
 if(Object.keys(P).length<2)P.bot={n:'Bot',av:'🤖',s:0,bot:1};
 Object.values(P).forEach(p=>{p.m=AUC;p.it=[];p.s=0;p.d=0;p.w5=0});AUN=Object.keys(P).length*AUW+4;
@@ -543,7 +580,7 @@ bc({t:'au_start',cs,P});aRound(0)}
 const aUpd=()=>bc({t:'au_upd',bid:AUs.bid,lead:AUs.lead,pass:Object.keys(AUs.pass),ms:Math.max(0,AUs.dl-Date.now()),P}),
 aTimer=ms=>{clearTimeout(AUs.tm);AUs.dl=Date.now()+ms;AUs.tm=setTimeout(aClose,ms)};
 function aRound(i){AUs={i,bid:0,lead:null,pass:{},tm:null,bt:null};const b=P.bot;
-if(b)AUs.bl=Math.max(0,Math.min(b.m-(AV.cs.length-1-i),Math.round(AV.cs[i].st*(1.2+Math.random()*1.3)+Math.random()*2)));
+if(b){const st=AV.cs[i].st,left=AUW-b.it.length,wt=Math.random()<[0,0,.2,.45,.75,.95][st]*(left>3?1:.85);AUs.bl=wt?Math.max(0,Math.min(b.m-Math.max(0,left-1),Math.round(st*(1.3+Math.random()*1.2))+(st>=4?1:0))):0}
 aTimer(AUT0*1000);bc({t:'au_round',i,ms:AUT0*1000,P});aBot(1)}
 function aRecv(d,id){if(!AUs||AUs.done||AUs.fin||!P[id])return;const p=P[id];
 if(d.t=='au_bid'){const a=Math.floor(+d.amt);if(!(a>AUs.bid&&a<=p.m)||AUs.pass[id]||AUs.lead==id||p.it.length>=AUW)return;aBid(id,a)}
@@ -555,7 +592,7 @@ function aBot(first){const b=P.bot;if(!b||b.it.length>=AUW||!AUs||AUs.done||AUs.
 AUs.bt=setTimeout(()=>{if(!AUs||AUs.done||AUs.fin||AUs.pass.bot||AUs.lead=='bot')return;
 const nb=AUs.bid+1+(Math.random()<.3?1:0);
 if(nb<=AUs.bl&&nb<=b.m)aBid('bot',nb);else{AUs.pass.bot=1;aUpd();aCheck()}},first?2000+Math.random()*3500:1200+Math.random()*2200)}
-function aClose(){if(!AUs||AUs.done)return;AUs.done=1;clearTimeout(AUs.tm);clearTimeout(AUs.bt);const c=AV.cs[AUs.i],w0=AUs.lead&&P[AUs.lead]?AUs.lead:null,fr=!w0,w=w0||pick(Object.keys(P).filter(k=>P[k].it.length<AUW));if(fr)AUs.bid=0;
+function aClose(){if(!AUs||AUs.done)return;AUs.done=1;clearTimeout(AUs.tm);clearTimeout(AUs.bt);const c=AV.cs[AUs.i],w0=AUs.lead&&P[AUs.lead]?AUs.lead:null,fr=!w0,w=w0||(x=>x.length?pick(x):null)(Object.keys(P).filter(k=>P[k].it.length<AUW&&!AUs.pass[k]));if(fr)AUs.bid=0;
 if(w){P[w].m-=AUs.bid;P[w].it.push({n:c.n,st:c.st});P[w].s=P[w].it.reduce((a,x)=>a+x.st,0);if(P[w].it.length>=AUW)P[w].w5=1}
 if(Object.values(P).every(p=>p.it.length>=AUW))AUs.over=1;bc({t:'au_sold',i:AUs.i,w,price:AUs.bid,fr,over:AUs.over?1:0,P});}
 function aNext(){if(!AUs)return;clearTimeout(AUs.tm);!AUs.over&&AUs.i+1<AV.cs.length?aRound(AUs.i+1):aEnd()}
@@ -569,22 +606,21 @@ else if(m.t=='au_round'){AV.i=m.i;AV.bid=0;AV.lead=null;AV.pass=[];AV.tot=m.ms;A
 else if(m.t=='au_upd'){AV.bid=m.bid;AV.lead=m.lead;AV.pass=m.pass;AV.tot=Math.max(1000,m.ms);AV.dl=Date.now()+m.ms;P=m.P;auR()}
 else if(m.t=='au_sold'){AV.over=m.over;AV.w=m.w;AV.price=m.price;AV.fr=m.fr;P=m.P;auS()}
 else if(m.t=='au_end'){P=m.P;auE()}}
-function auR(){clearInterval(tint);const c=AV.cs[AV.i],me=myId(),pm=P[me]||{m:0},ld=P[AV.lead],pass=AV.pass.includes(me),isL=AV.lead==me,can=!pass&&!isL&&AV.bid<pm.m&&(pm.it||[]).length<AUW;
-const bt=n=>{const a=AV.bid+n;return `<button class=btn data-b="${a}" ${can&&a<=pm.m?'':'disabled'}>+$${n}<small>→ $${a}</small></button>`};
-scr(`<div class=hd><span class=pill>Tur ${AV.i+1}/${AV.cs.length}</span><span class=mode>💸 Açık Arttırma</span><span class=pill id=atm>⏱</span></div>
-<div class="card c">${avt(c)}<h3 style="font-size:24px">${esc(c.n)}</h3><div class=m>${esc(c.sub)}${c.grp?' · grup fotoğrafı':''}</div><div class=stars>${stars(c.st)}</div><p class=m style="margin:4px 0 0">Alırsan +${c.st} puan</p></div>
-<div class="card c"><div class=m>Şu anki teklif</div><div class=code style="font-size:46px;letter-spacing:0">${AV.bid?'$'+AV.bid:'—'}</div><div>${ld?(isL?'🔥 Teklif sende':ava(ld)+' '+esc(ld.n)):'Henüz teklif yok'}</div><div class=bar><i id=abar></i></div></div>
-<div class=card><div class=hd style="margin-bottom:10px"><b>💵 Paran: $${pm.m}</b><span class=m>${(pm.it||[]).length>=AUW?'✅ '+AUW+' ünlün tamam':pass?'Pas geçtin':isL?'Lidersin':''}</span></div><div class=three>${bt(1)}${bt(2)}${bt(5)}</div><div style="height:10px"></div><button class="btn ghost" id=ap ${pass||isL?'disabled':''}>🚫 Pas · bu ünlüden vazgeç</button></div>
-<h2>Oyuncular</h2><div class=card>${plist()}</div>`,'Açık Arttırma · Tur '+(AV.i+1)+'/'+AV.cs.length);
+function auR(){clearInterval(tint);const c=AV.cs[AV.i],me=myId(),pm=P[me]||{m:0},ld=P[AV.lead],pass=AV.pass.includes(me),isL=AV.lead==me,full=(pm.it||[]).length>=AUW,can=!pass&&!isL&&!full&&AV.bid<pm.m;
+const bt=n=>{const a=AV.bid+n;return `<button class=btn data-b="${a}" ${can&&a<=pm.m?'':'disabled'}>+$${n}</button>`};
+scr(`<div class=hd><span class=pill>Tur ${AV.i+1}/${AV.cs.length}</span><span class=pill id=atm>⏱</span><span class=pill>💵 $${pm.m}</span></div>
+<div class="card c">${avt(c)}<h3 style="font-size:24px">${esc(c.n)}</h3><div class=m>${esc(c.sub)}</div><div class=code style="font-size:44px;letter-spacing:0">${AV.bid?'$'+AV.bid:'—'}</div><div class=m>${ld?(isL?'🔥 Teklif sende':ava(ld)+' '+esc(ld.n)):'Henüz teklif yok'}</div><div class=bar><i id=abar></i></div></div>
+<div class=three>${bt(1)}${bt(2)}${bt(5)}</div><div style="height:10px"></div><button class="btn ghost" id=ap ${pass||isL||full?'disabled':''}>${full?'✅ Kadron dolu':pass?'Pas geçtin':'🚫 Pas'}</button>
+<h2>Oyuncular</h2>${plist()}`,'Açık Arttırma · Tur '+(AV.i+1)+'/'+AV.cs.length);
 $$('[data-b]').forEach(b=>b.onclick=()=>aSend({t:'au_bid',amt:+b.dataset.b}));$('#ap').onclick=()=>aSend({t:'au_pass'});
 const tk=()=>{const r=Math.max(0,AV.dl-Date.now()),t=$('#atm'),b=$('#abar');if(t)t.textContent='⏱ '+Math.ceil(r/1000)+' sn';if(b)b.style.width=Math.min(100,100*r/AV.tot)+'%'};tk();tint=setInterval(tk,150)}
 function auS(){clearInterval(tint);if(AV.w&&AV.w==myId())setTimeout(()=>burst('🔨'),50);const c=AV.cs[AV.i],w=P[AV.w];
 scr(`<div class=hd><span class=pill>Tur ${AV.i+1}/${AV.cs.length}</span><span class=mode>💸 Açık Arttırma</span><span class=pill>${w?'SATILDI':'SATILMADI'}</span></div>
-<div class="card c">${avt(c)}<h3 style="font-size:24px">${esc(c.n)}</h3><div class=stars>${stars(c.st)}</div>${AV.over&&w?`<div class="pill" style="display:inline-block;margin:6px 0;background:var(--grad);color:var(--on);font-weight:700">🏁 Herkes ${AUW} isme ulaştı · oyun bitiyor</div>`:''}${w?`<div class=res style="font-size:44px">🔨</div>${AV.fr?`<h3>🎲 Kimse teklif vermedi</h3><p class=m>Rastgele <b>${ava(w)+' '+esc(w.n)}</b> kazandı · bedava · +${c.st} puan</p>`:`<h3>${ava(w)+' '+esc(w.n)} aldı</h3><p class=m>$${AV.price} ödedi · +${c.st} puan</p>`}`:`<div class=res style="font-size:44px">🤷</div><h3>Kimse almadı</h3>`}</div>
-<h2>Durum</h2><div class=card>${plist()}</div>`+(host?`<button class="btn ghost" id=nx>${AV.over?'🏆 Sonuçlara geç':'⏭ Sonraki'}</button>`:`<p class="c m">${AV.over?'👑 Sonuçlara oda sahibi geçecek…':'👑 Sıradaki ünlüyü oda sahibi başlatır…'}</p>`),'Açık Arttırma · Tur '+(AV.i+1)+'/'+AV.cs.length);
+<div class="card c">${avt(c)}<h3 style="font-size:24px">${esc(c.n)}</h3>${AV.over&&w?`<div class="pill" style="display:inline-block;margin:6px 0;background:var(--grad);color:var(--on);font-weight:700">🏁 Herkes ${AUW} isme ulaştı · oyun bitiyor</div>`:''}${w?`<div class=res style="font-size:44px">🔨</div>${AV.fr?`<h3>🎲 Kimse teklif vermedi</h3><p class=m>Rastgele <b>${ava(w)+' '+esc(w.n)}</b> kazandı · bedava</p>`:`<h3>${ava(w)+' '+esc(w.n)} aldı</h3><p class=m>$${AV.price} ödedi</p>`}`:`<div class=res style="font-size:44px">🤷</div><h3>Kimse almadı</h3>`}</div>
+<h2>Durum</h2>${plist()}`+(host?`<button class="btn ghost" id=nx>${AV.over?'🏆 Sonuçlara geç':'⏭ Sonraki'}</button>`:`<p class="c m">${AV.over?'👑 Sonuçlara oda sahibi geçecek…':'👑 Sıradaki ünlüyü oda sahibi başlatır…'}</p>`),'Açık Arttırma · Tur '+(AV.i+1)+'/'+AV.cs.length);
 if(host)$('#nx').onclick=aNext}
 function auE(){clearInterval(tint);stopAu();const r=Object.values(P).map(p=>({...p,tot:(p.it||[]).reduce((a,x)=>a+x.st,0)})).sort((a,b)=>b.tot-a.tot||b.m-a.m),tie=r.length>1&&r[0].tot==r[1].tot&&r[0].m==r[1].m;
-scr(`<div class=logo>🏆 Sonuç</div><p class=sub>${tie?'Berabere!':ava(r[0])+' '+esc(r[0].n)+' kazandı!'}</p>`+r.map((p,i)=>`<div class=card><div class=pr style="border:0;padding:0"><i>${['🥇','🥈','🥉'][i]||i+1}</i><span>${ava(p)} ${esc(p.n)}</span><b>${p.tot} ★</b></div><p class=m style="margin:6px 0">💵 Kalan: $${p.m}</p><div>${(p.it||[]).length?p.it.map(x=>`<span class=chip>${esc(x.n)} ${'★'.repeat(x.st)}</span>`).join(''):'<span class=m>Kimseyi alamadı</span>'}</div></div>`).join('')+(host?'<button class=btn id=bk>↩ Lobiye dön</button>':'<p class="c m">Oda sahibi lobiye dönünce devam edebilirsiniz…</p>')+'<div style="height:10px"></div><button class="btn ghost" id=hm>Ana sayfa</button>','Sonuçlar');
+scr(`<div class=logo>🏆 Sonuç</div><p class=sub>${tie?'Berabere!':ava(r[0])+' '+esc(r[0].n)+' kazandı!'}</p>`+r.map((p,i)=>`<div class=card><div class=pr style="border:0;padding:0"><i>${['🥇','🥈','🥉'][i]||i+1}</i><span>${ava(p)} ${esc(p.n)}</span><b>${p.tot} puan</b></div><p class=m style="margin:6px 0">💵 Kalan: $${p.m}</p><div>${(p.it||[]).length?p.it.map(x=>`<span class=chip>${esc(x.n)}</span>`).join(''):'<span class=m>Kimseyi alamadı</span>'}</div></div>`).join('')+(host?'<button class=btn id=bk>↩ Lobiye dön</button>':'<p class="c m">Oda sahibi lobiye dönünce devam edebilirsiniz…</p>')+'<div style="height:10px"></div><button class="btn ghost" id=hm>Ana sayfa</button>','Sonuçlar');
 if(host)$('#bk').onclick=()=>{delete P.bot;bc({t:'lobby',P,cfg})};$('#hm').onclick=home}
 
 /* ---- Profil: fotoğraf, renk çarkı, hazır ünlüler ---- */
@@ -622,14 +658,14 @@ await new Promise(r=>toCan(d,256,o=>{p.cut=o||d;r()}));CUTC[n]=p.cut;try{localSt
 if(me.pre==n)setPhoto(p.cut,true,n)}finally{p.busy=0;renderPres()}}
 note('Ünlülerin arka planları silindi ✅')}catch(e){note('Arka plan silme çalışmadı, orijinal fotoğraflar gösteriliyor. (İnterneti kontrol et)');if(bt)bt.style.display=''}CUTBUSY=0;paint()}
 async function loadPres(){await Promise.all(PRE.map(async n=>{if(!PS[n])PS[n]={src:'',cut:CUTC[n]||''};const p=PS[n];if(!p.src){p.src=FC[n]||'';
-if(!p.src){for(const t of WQ[n]||[n]){p.src=await wiki('tr',t)||await wiki('en',t);if(p.src)break}if(!p.src)p.src=await wsearch('tr',n,n)||await dzPic(n);if(p.src){FC[n]=p.src;try{localStorage.fc2=JSON.stringify(FC)}catch(e){}}}}
+if(!p.src){for(const t of WQ[n]||[n]){p.src=await wiki('tr',t)||await wiki('en',t);if(p.src)break}if(!p.src)p.src=await wsearch('tr',n,n)||await dzPic(n);if(p.src){FC[n]=p.src;try{localStorage.fc3=JSON.stringify(FC)}catch(e){}}}}
 renderPres()}));
 if(PRE.some(n=>PS[n].src&&!PS[n].cut)){const c=navigator.connection;if(c&&(c.saveData||c.type=='cellular')){const b=$('#cutall');if(b){b.style.display='';b.onclick=cutAll;note('Mobil veride ünlülerin arka planını silmek ~40 MB model indirir. İstersen ✂️ butonuna bas.')}}else cutAll()}}
 
 const FACES=Array.from('😎🤠🥸🤩😏🧐🤓😜🤡👽🤖👻🐱🐶🦊🐼🦁🐸🐵🦄🐙🦖🐧🦉🐲'),
 LT=[['🎤','Pop Yıldızı','#ff6ec4','#7873f5'],['🎸','Rock Efsanesi','#434343','#ff512f'],['🎧','DJ','#11998e','#38ef7d'],['🎬','Oyuncu','#232526','#f7971e'],['👑','Süperstar','#f7971e','#ffd200'],['⚽','Futbolcu','#1d976c','#4be08a'],['🎮','Gamer','#4776e6','#8e54e9'],['📸','Fenomen','#ee0979','#ff6a00'],['🏆','Şampiyon','#c79081','#dfa579'],['🪩','Disko','#654ea3','#eaafc8']],
-svgU=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+s+'</svg>'),
-lavSrc=(i,j)=>{const T=LT[j];return svgU(`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T[2]}"/><stop offset="1" stop-color="${T[3]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="50" dy=".35em" font-size="54" text-anchor="middle">${FACES[i]}</text><text x="78" y="34" font-size="24" text-anchor="middle">${T[0]}</text><text x="50" y="92" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">${T[1]}</text>`)};
+svgU=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">'+s+'</svg>'),
+lavSrc=(i,j)=>{const T=LT[j];return svgU(`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T[2]}"/><stop offset="1" stop-color="${T[3]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="52" font-size="56" text-anchor="middle" dominant-baseline="central">${FACES[i]}</text>`)};
 function openLib(){let mode='e',tab=0,ck=Object.keys(CE).filter(k=>k!='tmem'),ct=ck[0];const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:14px';
 const loadC=async()=>{const k=ct,bs=[...o.querySelectorAll('[data-n]')];let i=0;const w=async()=>{while(i<bs.length){const b=bs[i++];if(ct!=k||mode!='c'||!b.isConnected)return;const c={n:b.dataset.n,k};try{await face(c)}catch(e){}if(c.img&&b.isConnected){b.dataset.u=c.img;b.innerHTML=`<img src="${esc(c.img)}" alt="" style="object-position:50% 20%"><small>${esc(c.n)}</small>`;b.style.display=''}}};await Promise.all([w(),w(),w(),w(),w()]);const nt=o.querySelector('#lnote');if(nt&&ct==k)nt.textContent=''};
 const draw=()=>{const E=mode=='e';o.innerHTML=`<div class="card" style="width:min(760px,100%);max-height:90vh;overflow:auto;margin:0"><div class=hd><h3>🖼️ Fotoğraf Kütüphanesi</h3><button class="btn ghost" id=lx style="width:auto;padding:8px 14px">✕</button></div><div class=seg style="margin:10px 0"><button class="${E?'on':''}" data-md=e>😎 Emojiler · 250</button><button class="${E?'':'on'}" data-md=c>🌟 Ünlüler · ${ck.reduce((a,k)=>a+CE[k].l.length,0)}</button></div><div class=tabs>${E?LT.map((t,j)=>`<button class="${j==tab?'on':''}" data-lt=${j}>${t[0]} ${t[1]}</button>`).join(''):ck.map(k=>`<button class="${k==ct?'on':''}" data-ck=${k}>${CE[k].e} ${CE[k].n}</button>`).join('')}</div>${E?'':'<p class="m" id=lnote style="margin:4px 0 8px">Wikipedia\'dan fotoğraflar yükleniyor…</p>'}<div class=lgrid>${E?FACES.map((f,i)=>`<button class=lav data-li=${i}><img src="${lavSrc(i,tab)}" alt=""></button>`).join(''):CE[ct].l.map(x=>`<button class=lav data-n="${esc(x[0])}" style="display:none"></button>`).join('')}</div></div>`;
@@ -641,7 +677,7 @@ o.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{setPhoto(lavSrc(+b.dat
 o.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!b.dataset.u)return;setPhoto(b.dataset.u,false,'');note(b.dataset.n+' seçildi ✅');o.remove()});
 if(!E)loadC()};
 o.onclick=e=>{if(e.target==o)o.remove()};draw();document.body.append(o)}
-function openEmoji(){const v=prompt('Emoji yaz (örn: 🦄 veya 🎤🔥):');if(!v||!v.trim())return;const a=Array.from(v.trim()).slice(0,3),sz=[64,40,28][a.length-1];setPhoto(svgU(`<text x="50" y="50" dy=".35em" font-size="${sz}" text-anchor="middle">${a.join('')}</text>`),false,'');note('Emoji avatar seçildi ✅')}
+function openEmoji(){const v=prompt('Emoji yaz (örn: 🦄 veya 🎤🔥):');if(!v||!v.trim())return;const a=Array.from(v.trim()).slice(0,3),sz=[64,40,28][a.length-1];setPhoto(svgU(`<text x="50" y="52" font-size="${sz}" text-anchor="middle" dominant-baseline="central">${a.join('')}</text>`),false,'');note('Emoji avatar seçildi ✅')}
 function profInit(){if(me.cut||me.bg||me.wh){if(me.cut){me.big=me.img=''}me.cut=false;me.bg='';me.wh=null;me.lm=0;persist()}paint();
 
 $('#bav').onclick=openLib;$('#upb').onclick=()=>$('#fi').click();
@@ -652,7 +688,7 @@ $('#rstb').onclick=()=>{me.big=me.img=me.bg=me.pre='';me.cut=false;me.wh=null;me
 
 function shk(){const a=$('#app');if(!a)return;a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
 function burst(p){const d=document.createElement('div');d.className='pts-pop';d.textContent=typeof p=='number'?'+'+p:p;document.body.append(d);setTimeout(()=>d.remove(),1300);
-for(let i=0;i<(p>=150?36:20);i++){const c=document.createElement('i');c.className='cf';const a=Math.random()*6.28,r=120+Math.random()*220;c.style.cssText=`background:${pick(['#ff4fa3','#ffb84d','#22d3ee','#3ef2b0','#fff','#7c3aed'])};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-60}px;--r:${rnd(720)}deg`;document.body.append(c);setTimeout(()=>c.remove(),1400)}}
+for(let i=0;i<(p>=150?36:20);i++){const c=document.createElement('i');c.className='cf';const a=Math.random()*6.28,r=120+Math.random()*220;c.style.cssText=`background:${pick(['#14b8a6','#f6b73c','#5ad1ff','#4ade80','#fff','#fb7185'])};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-60}px;--r:${rnd(720)}deg`;document.body.append(c);setTimeout(()=>c.remove(),1400)}}
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.key.length!=1)return;if(typeof L!='undefined'&&L&&L.key&&!L.d)L.key(e.key)});
 home();
 </script></body></html>
