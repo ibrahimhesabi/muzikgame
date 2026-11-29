@@ -42,7 +42,7 @@ input{font:inherit;padding:15px;border-radius:16px;border:1px solid var(--line);
 .dots{text-align:center;margin-bottom:8px}.dots span{display:inline-block;width:28px;height:7px;border-radius:5px;background:#ffffff22;margin:2px}.dots .on{background:var(--g)}
 .hint{color:var(--m);text-align:center;margin:0 0 12px}
 .cw{position:relative;width:220px;max-width:70%;margin:0 auto 12px;overflow:hidden;border-radius:18px;box-shadow:0 10px 40px #000a}.cw img{display:block;width:100%}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);position:absolute;inset:0}.tiles b{background:#1b232e;transition:.4s}
+.tiles{display:grid;grid-template-columns:repeat(8,1fr);position:absolute;inset:0}.tiles b{background:#1b232e;transition:.4s}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{background:#ffffff0d;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:58px;font-weight:600}.opt:hover{border-color:var(--b);background:#95a0a322}
 .opt img{width:100%;max-width:105px;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin:0 auto 8px}.opt span{font-size:13px;display:block}
@@ -116,6 +116,31 @@ input{font:inherit;padding:15px;border-radius:16px;border:1px solid var(--line);
 .panel{border-radius:28px}.card{border-radius:24px}.tile,.chip,.opt,.btn{transition:.15s}.tile:hover{transform:translateY(-2px);border-color:var(--b)}.chip:hover{border-color:var(--b)}.btn:active,.opt:active{transform:scale(.98)}
 :focus-visible{outline:2px solid var(--g);outline-offset:2px}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#95a0a355;border-radius:9px}.sp.you{outline:1px solid var(--b)}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}.lav{padding:0;border-radius:50%;overflow:hidden;aspect-ratio:1;background:none}.lav img{width:100%;height:100%;display:block}.lav:hover{transform:scale(1.08)}
+
+/* ===== YENİ ARAYÜZ ===== */
+:root{--bg:#0e0826;--card:#241657d9;--line:#ffffff24;--a:#7c3aed;--b:#ff4fa3;--c:#22d3ee;--g:#3ef2b0;--t:#fff;--m:#c8bdf2;--on:#fff;--grad:linear-gradient(135deg,#7c3aed,#ff4fa3 60%,#ffb84d)}
+body{background:radial-gradient(1000px 700px at 5% -10%,#3b1a8f77,transparent),radial-gradient(900px 700px at 100% 110%,#ff4fa344,transparent),var(--bg)}
+body:before{background:#7c3aed;opacity:.35;animation:fl 14s ease-in-out infinite alternate}body:after{background:#22d3ee;opacity:.22;animation:fl 18s ease-in-out infinite alternate-reverse}
+@keyframes fl{to{transform:translate(9vmax,7vmax) scale(1.2)}}
+.logo{background:linear-gradient(90deg,#ffb84d,#ff4fa3,#7c3aed,#22d3ee,#ffb84d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gs 6s linear infinite}@keyframes gs{to{background-position:300% 0}}
+.eq i{background:linear-gradient(#22d3ee,#ff4fa3)}
+.panel{background:#150c36d9;border:1px solid #ffffff1f;box-shadow:0 20px 80px #0009}.side{background:#1d1146cc;border-color:#ffffff1f}
+.card{background:linear-gradient(145deg,#3a22788c,#24165a66);border-color:#ffffff26}
+.btn{box-shadow:0 10px 30px #ff4fa355}.btn:hover{transform:translateY(-3px) scale(1.01);filter:brightness(1.12)}.btn.ghost{background:#ffffff1a;box-shadow:none}
+input{background:#120a30}input:focus{border-color:var(--b);box-shadow:0 0 0 3px #ff4fa344}
+.stick{background:linear-gradient(#0e082600,#150c36 45%)}
+.tile.on{background:linear-gradient(135deg,#7c3aed66,#ff4fa355);border-color:var(--b);animation:pop .3s}@keyframes pop{50%{transform:scale(1.05)}}
+.tile:hover,.opt:hover{transform:translateY(-3px) rotate(-.6deg)}.opt:hover{background:#ff4fa326;border-color:var(--b)}
+.res{font-size:80px;animation:bn .7s cubic-bezier(.3,1.6,.4,1)}@keyframes bn{from{transform:scale(0) rotate(-30deg)}}
+.pr small{font-size:16px;font-weight:800;animation:pts .8s cubic-bezier(.3,1.6,.4,1) both}@keyframes pts{from{transform:scale(0) translateY(10px)}}
+.pr:first-child{background:linear-gradient(90deg,#ffb84d26,transparent);border-radius:14px}
+.sp.you{background:#7c3aed99}.dots .on{background:var(--b)}.ring .rf{stroke:var(--c)}.tiles b{background:#150c36}
+.prow{grid-template-columns:minmax(120px,210px) 1fr}
+.shake{animation:shk .4s}@keyframes shk{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pts-pop{position:fixed;left:50%;top:38%;z-index:60;font-size:72px;font-weight:800;color:#fff;text-shadow:0 0 30px var(--b),0 6px 0 #0006;pointer-events:none;animation:pp 1.2s ease-out forwards}
+@keyframes pp{0%{transform:translate(-50%,0) scale(.2);opacity:0}25%{transform:translate(-50%,-20px) scale(1.2);opacity:1}100%{transform:translate(-50%,-150px) scale(1);opacity:0}}
+.cf{position:fixed;top:40%;left:50%;width:10px;height:14px;z-index:59;pointer-events:none;animation:cf 1.3s cubic-bezier(.1,.7,.3,1) forwards}@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.lav{position:relative}.lav small{position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font-size:9px;padding:2px}.lav img{object-fit:cover}
 </style></head><body><div class="shell"><aside class="side" id="side"><div class="me"><div class="mav" id="mav"></div><div class="mn" id="mn"></div></div><div class="sinfo" id="sinfo"></div><div class="sidepl" id="sidepl"></div><div id="vol"><button id="vm" aria-label="Sessiz"></button><input type="range" id="vr" min="0" max="100" aria-label="Ses"></div></aside><main class="panel"><div id="app"></div></main></div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
@@ -158,8 +183,8 @@ const M={
 heardle:{n:'Heardle',e:'🎧',d:'Süre uzadıkça ipucu artar',k:'aud',st:[1,2,4,7,11,16],s:0},
 rast:{n:'Rastgele Kesit',e:'🎯',d:'Şarkının rastgele bir yerinden',k:'aud',st:[2,4,7,11],s:'r'},
 son:{n:'Son Saniyeler',e:'⏳',d:'Sadece şarkının sonu çalar',k:'aud',st:[1,2,4,6],s:24},
-derin:{n:'Derin Ses',e:'🐻',d:'Ses kalın ve yavaş',k:'aud',st:[12,12,12],s:2,rate:.6,pf:1},
-sincap:{n:'Sincap Sesi',e:'🐿️',d:'Ses ince ve hızlı',k:'aud',st:[8,8,8],s:2,rate:1.8,pf:1},
+derin:{n:'Derin Ses',e:'🐻',d:'Ses kalın ve yavaş',k:'aud',st:[26],s:2,rate:.6,pf:1},
+sincap:{n:'Sincap Sesi',e:'🐿️',d:'Ses ince ve hızlı',k:'aud',st:[14],s:2,rate:1.8,pf:1},
 blur:{n:'Bulanık Kapak',e:'🌫️',d:'Bulanık kapaktan albümü bul',k:'vis'},
 tile:{n:'Kapak Puzzle',e:'🧩',d:'Kapak açıldıkça albümü bul',k:'vis'},
 ad:{n:'Şarkı Adı',e:'🎼',d:'4 şıktan şarkıyı seç',k:'mc'},
@@ -220,7 +245,7 @@ L.sort((a,b)=>(b.rank||0)-(a.rank||0));
 {const sn=new Set();L=L.filter(x=>{const k=norm(clean(x.title_short||x.title));if(sn.has(k))return false;sn.add(k);return true})}
 if(frac>0&&L.length){const mx=L[0].rank||0,cut=L.filter(x=>(x.rank||0)>=mx*frac);L=cut.length>=minK?cut:L.slice(0,minK)}
 if(!L.length)MISS.add(name);
-return L.slice(0,lim).map((x,i)=>({id:x.id,t:clean(x.title_short||x.title),a:x.artist.name,p:x.preview,i:x.album.cover_big,y:0,pi:i,al:clean(x.album.title),ia:!/-\s*(single|ep)$/i.test(x.album.title)&&norm(clean(x.album.title))!=norm(clean(x.title_short||x.title))}))}
+return L.slice(0,lim).map((x,i)=>({id:x.id,t:clean(x.title_short||x.title),a:x.artist.name,p:x.preview,du:(x.contributors||[]).length>1||/feat\.?|ft\.|\bwith\b/i.test(x.title),i:x.album.cover_big,y:0,pi:i,al:clean(x.album.title),ia:!/-\s*(single|ep)$/i.test(x.album.title)&&norm(clean(x.album.title))!=norm(clean(x.title_short||x.title))}))}
 async function build(){MISS.clear();const seen=new Set(),out=[];
 const add=L=>L.forEach(t=>{const k=norm(t.t);if(t.t&&!seen.has(k)){seen.add(k);out.push(t)}});
 const run=async(names,g,lim,frac,minK)=>{names.forEach(n=>AC[n]=(AC[n]||0)+1);try{localStorage.acnt=JSON.stringify(AC)}catch(e){}for(let i=0;i<names.length;i+=6){const r=(await Promise.all(names.slice(i,i+6).map(n=>topTr(n,lim,frac,minK).catch(()=>[])))).flat();r.forEach(t=>t.g=g);add(r)}};
@@ -235,20 +260,22 @@ const spread=T=>{const S=new Set(SEEN),g={},o=[];T.forEach(t=>{(g[t.a]=g[t.a]||[
 const opts=(T,tr,f)=>{const o=[tr[f]];for(const x of shuf(T))if(x[f]&&!o.includes(x[f])){o.push(x[f]);if(o.length>3)break}return shuf(o)};
 function mk(pool,c){const T=bal(pool),ids=Object.keys(M).slice(0,-1),qs=[],used=new Set();let la='';
 for(let k=0;k<c.n;k++){let m=pick(c.m);if(m=='karma')m=pick(ids);const cv=['blur','tile','album'].includes(m);
-const okx=x=>!used.has(x)&&(!cv||x.ia),tr=T.find(x=>okx(x)&&x.a!=la)||T.find(okx)||T.find(x=>!used.has(x));used.add(tr);la=tr.a;
+const okx=x=>!used.has(x)&&(!cv||x.ia)&&(m!='sanatci'||!x.du),tr=T.find(x=>okx(x)&&x.a!=la)||T.find(okx)||T.find(x=>!used.has(x));used.add(tr);la=tr.a;
 if(cv&&!tr.ia||(m=='ana'||m=='adam')&&!/[a-z]{3}/.test(norm(tr.t)))m='ad';
 const q={m,tr,rs:rnd(16),sw:rnd(2)};
 if(m=='eski'){q.t2=T.find(x=>x!=tr&&!used.has(x))||T.find(x=>x!=tr);used.add(q.t2)}
 if(m=='ana')q.sc=tr.t.toLocaleUpperCase('tr').split(' ').map(w=>{let s=w;for(let i=0;i<6&&s==w&&w.length>1;i++)s=shuf(w.split('')).join('');return s}).join(' ');
 qs.push(q)}return qs}
 function setOpts(qs,T){qs.forEach(q=>{const tr=q.tr;
-if(q.m=='sanatci'&&new Set(T.map(x=>x.a)).size<4)q.m='ad';
+if(q.m=='sanatci'&&(tr.du||new Set(T.map(x=>x.a)).size<4))q.m='ad';
 if(q.m=='yil'&&(!tr.y||tr.y<1960||tr.y>2026))q.m='ad';
 if(q.m=='eski'&&!(tr.y&&q.t2&&q.t2.y&&Math.abs(tr.y-q.t2.y)>1))q.m=tr.y>=1960&&tr.y<=2026?'yil':'ad';
 if(q.m=='ad')q.o=opts(T,tr,'t');if(q.m=='sanatci')q.o=opts(T,tr,'a');
 if(q.m=='album'){const o=[{k:tr.al,i:tr.i}];for(const x of shuf(T))if(x.ia&&!o.some(y=>norm(y.k)==norm(x.al))){o.push({k:x.al,i:x.i});if(o.length>3)break}q.o=shuf(o);if(q.o.length<3){q.m='ad';q.o=opts(T,tr,'t')}}})}
+async function oldPick(qs,T){const used=new Set(qs.flatMap(q=>[q.tr,q.t2].filter(Boolean)));
+for(const q of qs.filter(q=>q.m=='yil')){const c=shuf(T.filter(x=>!used.has(x))).slice(0,5);await years(c.map(x=>({tr:x})));const ok=c.concat(q.tr).filter(x=>x.y>=1960&&x.y<=2026).sort((a,b)=>a.y-b.y);if(ok.length){const w=ok[rnd(Math.min(3,ok.length))];if(w!=q.tr){q.tr=w;used.add(w)}}}}
 async function years(qs){const ts=new Map();qs.forEach(q=>{ts.set(q.tr.id,q.tr);if(q.t2)ts.set(q.t2.id,q.t2)});
-await Promise.all([...ts.values()].map(t=>jp('https://api.deezer.com/track/'+t.id).then(r=>{t.y=+(r.release_date||'0').slice(0,4)}).catch(()=>{})))}
+await Promise.all([...ts.values()].map(t=>jp('https://api.deezer.com/track/'+t.id).then(r=>{const a=+(r.release_date||'0').slice(0,4),b=+((r.album&&r.album.release_date)||'0').slice(0,4);t.y=a&&b?Math.min(a,b):a||b}).catch(()=>{})))}
 
 /* ---- Ses ---- */
 const A=new Audio();let ta;
@@ -283,7 +310,7 @@ if(d.t=='ans'&&inGame&&P[id]&&!P[id].d){const p=P[id];p.d=1;p.s+=d.pts;p.l=d.pts
 async function start(){if(cfg.mode=='auction')return astart();inGame=1;bc({t:'load'});const pool=await build(),miss=[...MISS].filter(n=>cfg.ar.includes(n));
 if(pool.length<cfg.n+4){inGame=0;alert((miss.length?'Deezer üzerinde önizlemeli şarkısı bulunamayan: '+miss.join(', ')+'\n\n':'')+'Yeterli şarkı bulunamadı. Daha fazla sanatçı/tür seç veya tur sayısını azalt. (İnternet bağlantını da kontrol et.)');return bc({t:'lobby',P,cfg})}
 if(miss.length)alert('Şu sanatçıların Deezer üzerinde önizlemeli şarkısı bulunamadı, bu oyunda atlandı: '+miss.join(', '));
-Object.values(P).forEach(p=>p.s=0);const q=mk(pool,cfg);await years(q);setOpts(q,pool);q.forEach(x=>{SEEN.push(x.tr.id);if(x.m=='eski'&&x.t2)SEEN.push(x.t2.id)});SEEN=SEEN.slice(-300);try{localStorage.seen2=JSON.stringify(SEEN)}catch(e){}bc({t:'start',qs:q});nxt(0)}
+Object.values(P).forEach(p=>p.s=0);const q=mk(pool,cfg);await years(q);await oldPick(q,pool);setOpts(q,pool);q.forEach(x=>{SEEN.push(x.tr.id);if(x.m=='eski'&&x.t2)SEEN.push(x.t2.id)});SEEN=SEEN.slice(-300);try{localStorage.seen2=JSON.stringify(SEEN)}catch(e){}bc({t:'start',qs:q});nxt(0)}
 function nxt(i){if(i>=qs.length){inGame=0;return bc({t:'end',P})}cur=i;rv=0;Object.values(P).forEach(p=>{p.d=0;p.l=0});bc({t:'q',i});clearTimeout(tmr);tmr=setTimeout(reveal,QT*1000+800)}
 function reveal(){if(rv)return;rv=1;clearTimeout(tmr);bc({t:'rev',i:cur,P})}
 function handle(m){
@@ -307,9 +334,9 @@ scr(`<div class=eq style="margin-top:0">${'<i></i>'.repeat(11)}</div><div class=
 <button class=bigav id=bav aria-label="Kendi fotoğrafını ekle"><span id=bavi></span><span class=cam>📷</span></button>
 <div class=namebox><label for=nm>Takma adın</label><input id=nm maxlength=14 placeholder="Adını yaz" value="${esc(me.n)}">
 <div class=mini><button id=upb>📷 Yükle</button><button id=libb>🖼️ Kütüphane · 250</button><button id=emb>😎 Emoji</button><button id=rstb>↺ Sıfırla</button></div></div>
-<div class=wheelbox><canvas id=wh width=280 height=280></canvas><div class=knob id=kn></div></div></div>
-<div class=lum><span>🌑 Koyulaştır</span><input type=range id=lm min=-100 max=100 value=0 aria-label="Renk koyu / açık"><span>Aç ☀️</span></div>
-<div class=presets id=pres></div><div class=pnote id=pn>Büyük daireye tıklayıp kendi resmini ekle, ya da alttan bir ünlü seç. Renk çarkı arka planı boyar.</div>
+</div>
+
+<div class=pnote id=pn>Büyük daireye tıkla: kütüphaneden avatar veya ünlü seç. İstersen fotoğraf yükle ya da emoji kullan.</div>
 <input type=file id=fi accept="image/*" hidden></div>
 <div class=card><button class=btn id=solo>🎮 Tek Başıma Oyna</button><div style="height:10px"></div><button class="btn ghost" id=mkr>🏠 Oda Kur · Arkadaşlarınla Oyna</button>
 <h2 style="margin:22px 0 8px">Odaya katıl</h2><div class=row><input id=cd maxlength=4 placeholder="KOD" value="${esc(location.hash.slice(1).toUpperCase())}" style="text-transform:uppercase;letter-spacing:8px;text-align:center;font-weight:800"><button class=btn id=jn>Katıl</button></div></div>`,'Ana sayfa');
@@ -337,14 +364,14 @@ $$('[data-t]').forEach(b=>b.onclick=()=>{atab=b.dataset.t;lobby()});$$('[data-r]
 const add=()=>{const v=$('#ai').value.trim();if(v&&!cfg.ar.includes(v)){cfg.ar.push(v);up()}};if($('#ab')){$('#ab').onclick=add;$('#ai').onkeydown=e=>{if(e.key=='Enter')add()}}; /* açık arttırmada bu alanlar yok; null hatası sonraki tüm tıklamaları (Başlat dahil) öldürüyordu */
 if($('#ac'))$('#ac').onclick=()=>{cfg.ar=[];up()};
 if($('#jg'))$('#jg').onclick=()=>$('#gms').scrollIntoView({behavior:'smooth',block:'start'});
-$$('[data-n]').forEach(b=>b.onclick=()=>{cfg.n=+b.dataset.n;up()});$$('[data-gm]').forEach(b=>b.onclick=()=>{cfg.mode=b.dataset.gm;up()});$$('[data-ac]').forEach(b=>b.onclick=()=>sel(cfg.ac,b.dataset.ac));if($('#go'))$('#go').onclick=start}
+$$('[data-n]').forEach(b=>b.onclick=()=>{cfg.n=+b.dataset.n;up()});$$('[data-gm]').forEach(b=>b.onclick=()=>{cfg.mode=b.dataset.gm;up()});$$('[data-ac]').forEach(b=>b.onclick=()=>sel(cfg.ac,b.dataset.ac));if($('#acq')){$('#acq').oninput=e=>{const q=norm(e.target.value);$$('[data-ac]').forEach(b=>b.style.display=norm(b.textContent).includes(q)?'':'none')};$('#acall').onclick=()=>{cfg.ac=Object.keys(CE);up()};$('#acr').onclick=()=>{cfg.ac=shuf(Object.keys(CE)).slice(0,5);up()}}if($('#go'))$('#go').onclick=start}
 
 /* ---- Oyun ---- */
 const gin=ph=>`<div class=row><input id=gi placeholder="${ph}" autocomplete=off autocapitalize=off spellcheck=false><button class=btn id=gb>Tahmin</button></div>`;
 const gw=cb=>{const f=()=>{const v=$('#gi').value.trim();if(v){$('#gi').value='';cb(v)}};$('#gb').onclick=f;$('#gi').onkeydown=e=>{if(e.key=='Enter')f()};$('#gi').focus({preventScroll:true})};
 const ok=v=>like(v,L.q.tr.t),okA=v=>like(v,L.q.tr.al);
 const pts=()=>Math.max(30,Math.round(100+100*Math.max(0,1-(Date.now()-L.t0)/1e3/QT)-20*L.w));
-function fin(p,msg){if(L.d)return;L.d=1;stopAu();$('#st').innerHTML=`<div class=res>${p?'✅':'❌'}</div><h3 class=c>${esc(msg||'')}</h3><p class="c m">+${p} puan · diğerleri bekleniyor…</p>`;ans(p)}
+function fin(p,msg){if(L.d)return;L.d=1;stopAu();p>0?burst(p):shk();$('#st').innerHTML=`<div class=res>${p?'✅':'❌'}</div><h3 class=c>${esc(msg||'')}</h3><p class="c m">+${p} puan · diğerleri bekleniyor…</p>`;ans(p)}
 function rq(i){stopAu();const q=qs[i],m=M[q.m],t=q.tr;L={i,q,m,st:0,w:0,t0:Date.now(),d:0,g:new Set()};clearInterval(tint);
 scr(`<div class=hd><span class=pill>Tur ${i+1}/${qs.length}</span><span class=mode>${m.e} ${m.n}</span><div class=ring><svg viewBox="0 0 54 54"><circle cx=27 cy=27 r=22 class=rb /><circle id=rg cx=27 cy=27 r=22 class=rf /></svg><b id=tn>${QT}</b></div></div><div class=card id=st></div><h2>Skor</h2><div class=card id=sb>${rank(0)}</div>`,'Quiz · Tur '+(i+1)+'/'+qs.length);
 setTimeout(()=>{const r=$('#rg');if(r){r.style.transition=`stroke-dashoffset ${QT}s linear`;r.style.strokeDashoffset=138.2}},60);
@@ -353,12 +380,12 @@ const S=h=>$('#st').innerHTML=h;
 if(m.k=='aud'){const go=()=>play(t.p,m.s=='r'?q.rs:m.s,m.st[L.st],m.rate||1,m.pf);
 S(`<div class=vin></div><button class=play id=pl></button><div class=dots id=ds></div><p class=hint>Şarkının adını yaz</p>${gin('Şarkı adı…')}<button class="btn ghost sk" id=sk>⏭ Pas · sonraki ipucu</button>`);
 const u=()=>{$('#ds').innerHTML=m.st.map((_,j)=>`<span class="${j<=L.st?'on':''}"></span>`).join('');$('#pl').textContent=`▶ Çal · ${m.st[L.st]} sn`};
-const wr=()=>{L.w++;if(L.st<m.st.length-1){L.st++;u();go()}else fin(0,'Hakların bitti')};
+const wr=()=>{L.w++;if(m.pf){if(L.w>=3)fin(0,'Hakların bitti');else{$('#gi').placeholder='Yanlış! Kalan hak: '+(3-L.w);$('#gi').focus()}return}if(L.st<m.st.length-1){L.st++;u();go()}else fin(0,'Hakların bitti')};
 u();go();$('#pl').onclick=go;$('#sk').onclick=wr;gw(v=>ok(v)?fin(pts(),'Doğru!'):wr())}
-else if(m.k=='vis'){const bl=[30,22,15,9,5,2],tl=shuf([...Array(16).keys()]),bq=q.m=='blur';
-S(`<div class=cw><img id=im src="${esc(t.i)}">${bq?'':'<div class=tiles>'+'<b></b>'.repeat(16)+'</div>'}</div><p class=hint>Bu hangi albümün kapağı? Albüm adını yaz</p>${gin('Albüm adı…')}<button class="btn ghost sk" id=sk>⏭ Pas · ipucu aç</button>`);
-const rv_=()=>{if(bq)$('#im').style.filter=`blur(${bl[Math.min(L.w,5)]}px)`;else $$('.tiles b').forEach((b,j)=>{if(tl.indexOf(j)<2+3*L.w)b.style.opacity=0})};
-const wr=()=>{L.w++;rv_();if(bq?L.w>5:2+3*L.w>=16)fin(0,'Bulamadın')};
+else if(m.k=='vis'){const bl=[30,22,15,9,5,2],tl=shuf([...Array(64).keys()]),bq=q.m=='blur';
+S(`<div class=cw><img id=im src="${esc(t.i)}">${bq?'':'<div class=tiles>'+'<b></b>'.repeat(64)+'</div>'}</div><p class=hint>Bu hangi albümün kapağı? Albüm adını yaz</p>${gin('Albüm adı…')}<button class="btn ghost sk" id=sk>⏭ Pas · ipucu aç</button>`);
+const rv_=()=>{if(bq)$('#im').style.filter=`blur(${bl[Math.min(L.w,5)]}px)`;else $$('.tiles b').forEach((b,j)=>{if(tl.indexOf(j)<4+5*L.w)b.style.opacity=0})};
+const wr=()=>{L.w++;rv_();if(bq?L.w>5:4+5*L.w>=64)fin(0,'Bulamadın')};
 rv_();$('#sk').onclick=wr;gw(v=>okA(v)?fin(pts(),'Doğru!'):wr())}
 else if(m.k=='mc'){play(t.p);const al=q.m=='album',lab={ad:'Bu şarkının adı ne?',sanatci:'Bu şarkıyı kim söylüyor?',album:'Bu şarkı hangi albümden?'}[q.m],an={ad:t.t,sanatci:t.a,album:t.al}[q.m];
 S(`<div class=vin></div><button class=play id=pl>▶ Tekrar çal</button><p class=hint>${lab}</p><div class=opts>${q.o.map(o=>al?`<button class=opt data-o="${esc(o.k)}"><img src="${esc(o.i)}"><span>${esc(o.k)}</span></button>`:`<button class=opt data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`);
@@ -372,13 +399,12 @@ $$('[data-p]').forEach(b=>b.onclick=()=>play(X[b.dataset.p].p,0,15));
 $$('[data-c]').forEach(b=>b.onclick=()=>{const j=+b.dataset.c;X[j].y<=X[1-j].y?fin(pts(),'Doğru!'):fin(0,'Yanlış')})}
 else if(m.k=='ana'){S(`<p class=hint>Sanatçı: <b>${esc(t.a)}</b></p><div class=wd>${esc(q.sc)}</div><button class=play id=pl>▶ Çal</button>${gin('Şarkı adını yaz…')}`);
 $('#pl').onclick=()=>play(t.p);gw(v=>{if(ok(v))fin(pts(),'Doğru!');else{L.w++;if(L.w>=3)fin(0,'Hakların bitti');else $('#gi').placeholder='Yanlış! Kalan hak: '+(3-L.w)}})}
-else if(m.k=='adam'){play(t.p);const W=t.t.toLocaleUpperCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,''),
-open=()=>[...W].some(x=>/[A-Z]/.test(x)&&!L.g.has(x)),
-draw=()=>{S(`<div class=c style="font-size:24px">${'❤️'.repeat(6-L.w)}${'🖤'.repeat(L.w)}</div><div class=wd>${esc([...W].map(c=>/[A-Z]/.test(c)&&!L.g.has(c)?'_':c).join(' '))}</div><button class=play id=pl>▶ Çal</button><div class=kb>${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>`<button ${L.g.has(c)?'disabled':''}>${c}</button>`).join('')}</div>`);
-$('#pl').onclick=()=>play(t.p);$$('.kb button').forEach(b=>b.onclick=()=>{if(L.d)return;const c=b.textContent;L.g.add(c);if(!W.includes(c))L.w++;
-if(!open())return fin(pts(),'Doğru!');if(L.w>=6)return fin(0,'Asıldın!');draw()})};draw()}}
-function rrev(m){stopAu();clearInterval(tint);L.d=1;P=m.P;const q=qs[m.i],t=q.tr,r=$('#rg');if(r)r.style.transition='none';
-$('#st').innerHTML=`<img class=cv src="${esc(t.i)}"><h3 class=c>${esc(t.t)}</h3><p class="c m" style="margin:0 0 12px">${esc(t.a)}${t.y?' · '+t.y:''}${t.al?'<br>💿 '+esc(t.al):''}</p>`+(q.t2?`<p class="c m">Diğer şarkı: ${esc(q.t2.t)} – ${esc(q.t2.a)}${q.t2.y?' ('+q.t2.y+')':''}</p>`:'')+(host?'<button class="btn ghost" id=nx>⏭ Sonraki tur</button>':'<p class="c m">👑 Sonraki turu oda sahibi başlatır…</p>');
+else if(m.k=='adam'){play(t.p);const TR='ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZ',KB=[...'ABCÇDEFGĞHIJKLMNOÖPQRSŞTUÜVWXYZ'],W=[...t.t.toLocaleUpperCase('tr')].map(c=>TR.includes(c)?c:c.normalize('NFD').replace(/[\u0300-\u036f]/g,'')).join(''),nz=c=>c=='İ'?'I':c,isL=c=>TR.includes(c),
+open=()=>[...W].some(x=>isL(x)&&!L.g.has(nz(x))),
+guess=c=>{c=nz(String(c).toLocaleUpperCase('tr'));if(L.d||!KB.includes(c)||L.g.has(c))return;L.g.add(c);if(![...W].some(x=>nz(x)==c))L.w++;if(!open())return fin(pts(),'Doğru!');if(L.w>=6)return fin(0,'Asıldın!');draw()},
+draw=()=>{S(`<div class=c style="font-size:24px">${'❤️'.repeat(6-L.w)}${'🖤'.repeat(L.w)}</div><div class=wd>${esc([...W].map(c=>isL(c)&&!L.g.has(nz(c))?'_':c).join(' '))}</div><button class=play id=pl>▶ Çal</button><div class=kb>${KB.map(c=>`<button ${L.g.has(c)?'disabled':''}>${c}</button>`).join('')}</div><p class=hint>⌨️ Klavyeden de yazabilirsin (Türkçe harfler dahil)</p>`);$('#pl').onclick=()=>play(t.p);$$('.kb button').forEach(b=>b.onclick=()=>guess(b.textContent))};L.key=guess;draw()}}
+function rrev(m){stopAu();clearInterval(tint);L.d=1;P=m.P;const q=qs[m.i],t=q.m=='eski'&&q.t2&&q.t2.y<q.tr.y?q.t2:q.tr,r=$('#rg');if(r)r.style.transition='none';
+$('#st').innerHTML=`${q.m=='eski'?'<p class="c m">⏪ Daha eski olan şarkı</p>':''}<img class=cv src="${esc(t.i)}"><h3 class=c>${esc(t.t)}</h3><p class="c m" style="margin:0 0 12px">${esc(t.a)}${t.y?' · '+t.y:''}${t.al?'<br>💿 '+esc(t.al):''}</p>`+(host?'<button class="btn ghost" id=nx>⏭ Sonraki tur</button>':'<p class="c m">👑 Sonraki turu oda sahibi başlatır…</p>');
 $('#sb').innerHTML=rank(1);if(host)$('#nx').onclick=()=>{clearTimeout(tmr);nxt(cur+1)};play(t.p,0,7);side()}
 function rend(){stopAu();const r=Object.values(P).sort((a,b)=>b.s-a.s);
 scr(`<div class=logo>🏆 Sonuçlar</div><p class=sub>${ava(r[0])} ${esc(r[0].n)} kazandı!</p><div class=card>${rank(0)}</div>`+(host?'<button class=btn id=bk>↩ Lobiye dön</button>':'<p class="c m">Oda sahibi lobiye dönünce devam edebilirsiniz…</p>')+'<div style="height:10px"></div><button class="btn ghost" id=hm>Ana sayfa</button>','Sonuçlar');
@@ -422,17 +448,67 @@ fen:CL('Youtuber & Yayıncı','İnternet fenomenleri','📹','Fenomen','MrBeast,
 tarih:CL('Tarih & Bilim','Efsane isimler','🏛️','Tarih & Bilim','Mustafa Kemal Atatürk,Albert Einstein,Leonardo da Vinci,Fatih Sultan Mehmet,Kanuni Sultan Süleyman,Napolyon,Kleopatra,Nikola Tesla,Mevlana,Yunus Emre,Mimar Sinan,Piri Reis,Aziz Sancar,Cahit Arf,Marie Curie'),
 mit:CL('Mitoloji','Tanrılar & efsaneler','⚡','Mitoloji','Zeus,Athena,Poseidon,Hades,Apollo,Aphrodite,Hermes,Ares,Odin,Loki,Anubis,Medusa,Herakles,Artemis')
 });
+[
+['tdizi','Türk Karakterler','Türk dizi, film, çizgi roman','🇹🇷','Türk Karakter','Recep İvedik,Polat Alemdar,Behzat Ç.,İnek Şaban,Tosun Paşa,Memati Baş,Kara Murat,Karaoğlan,Malkoçoğlu'],
+['masal','Masal & Folklor','Halk kahramanları','📜','Folklor','Nasreddin Hoca,Karagöz,Hacivat,Keloğlan,Dede Korkut,Köroğlu,Battal Gazi,Bamsı Beyrek,Tepegöz,Aladdin,Sinbad the Sailor'],
+['disney','Disney','Disney karakterleri','🏰','Disney','Elsa,Anna,Moana,Mulan,Rapunzel,Belle,Ariel,Cinderella,Snow White,Jasmine,Simba,Mufasa,Olaf,Maleficent'],
+['pixar','Pixar','Pixar karakterleri','💡','Pixar','Woody,Buzz Lightyear,Nemo,Dory,WALL-E,Lightning McQueen,Mike Wazowski,Sulley,Remy,Mr. Incredible,Merida'],
+['sw','Star Wars','Uzak bir galaksi','🚀','Star Wars','Luke Skywalker,Darth Vader,Han Solo,Princess Leia,Yoda,Obi-Wan Kenobi,Chewbacca,R2-D2,Kylo Ren,Rey,Palpatine,Boba Fett,Anakin Skywalker,C-3PO'],
+['hp','Harry Potter','Hogwarts','⚡','Harry Potter','Harry Potter,Hermione Granger,Ron Weasley,Albus Dumbledore,Severus Snape,Lord Voldemort,Draco Malfoy,Rubeus Hagrid,Sirius Black,Luna Lovegood,Dobby,Minerva McGonagall'],
+['lotr','Yüzüklerin Efendisi','Orta Dünya','💍','Orta Dünya','Frodo Baggins,Gandalf,Aragorn,Legolas,Gimli,Gollum,Samwise Gamgee,Sauron,Saruman,Boromir,Galadriel,Bilbo Baggins'],
+['got','Game of Thrones','Westeros','🐉','Westeros','Jon Snow,Daenerys Targaryen,Tyrion Lannister,Cersei Lannister,Arya Stark,Sansa Stark,Jaime Lannister,Eddard Stark,Joffrey Baratheon,Brienne of Tarth,Tywin Lannister'],
+['pkmn','Pokémon','Yakala hepsini','🔴','Pokémon','Pikachu,Charizard,Bulbasaur,Squirtle,Mewtwo,Eevee,Snorlax,Jigglypuff,Gengar,Lucario,Psyduck,Meowth,Charmander,Mew'],
+['fight','Dövüş Oyunları','Street Fighter, Mortal Kombat','🥊','Dövüşçü','Ryu,Ken Masters,Chun-Li,Scorpion,Sub-Zero,Liu Kang,Raiden,Guile,Kazuya Mishima,Jin Kazama,Akuma,Cammy'],
+['oyun2','Efsane Oyun Kahramanları','Aksiyon & macera','🕹️','Oyun','Gordon Freeman,Nathan Drake,Ellie,Joel Miller,Arthur Morgan,John Marston,Cortana,Doomguy,Duke Nukem,Max Payne,Agent 47,Commander Shepard'],
+['db','Dragon Ball','Saiyan savaşçıları','🐲','Dragon Ball','Vegeta,Gohan,Piccolo,Frieza,Trunks,Krillin,Bulma,Cell,Majin Buu,Master Roshi,Broly'],
+['naru','Naruto','Shinobi dünyası','🍃','Naruto','Kakashi Hatake,Sakura Haruno,Madara Uchiha,Jiraiya,Hinata Hyuga,Gaara,Minato Namikaze,Obito Uchiha,Rock Lee,Tsunade,Orochimaru,Neji Hyuga'],
+['onep','One Piece','Korsanlar','🏴‍☠️','One Piece','Nami,Usopp,Sanji,Tony Tony Chopper,Nico Robin,Portgas D. Ace,Shanks,Trafalgar Law,Franky,Brook,Boa Hancock,Dracule Mihawk'],
+['ghibli','Studio Ghibli','Miyazaki dünyası','🌿','Ghibli','Totoro,Chihiro Ogino,Haku,No-Face,Howl,Sophie Hatter,Kiki,Ponyo,San,Calcifer,Jiji,Ashitaka'],
+['kotu','Süper Kötüler','Kötülerin en iyileri','😈','Kötü','Loki,Lex Luthor,Magneto,Green Goblin,Venom,Doctor Doom,Harley Quinn,Darkseid,Ultron,Bane,Penguin,Red Skull'],
+['marvel','Marvel Evreni','Avengers ve dahası','🛡️','Marvel','Doctor Strange,Black Widow,Hawkeye,Scarlet Witch,Ant-Man,Captain Marvel,Star-Lord,Groot,Rocket Raccoon,Nick Fury,Vision,Gamora'],
+['gdizi','Yabancı Dizi Karakterleri','Dizilerin efsaneleri','🍿','Dizi Karakteri','Sheldon Cooper,Michael Scott,Eleven,Wednesday Addams,Dexter Morgan,Jesse Pinkman,Saul Goodman,Tony Soprano,Don Draper,Joe Goldberg,Rachel Green,Ross Geller,Joey Tribbiani,Chandler Bing,Monica Geller,Phoebe Buffay,Walter White'],
+['maskot','Maskot & Sevimli','Sevimli karakterler','🧸','Sevimli','Hello Kitty,Snoopy,Kermit the Frog,Miss Piggy,Cookie Monster,Elmo,Big Bird,Paddington Bear,Peppa Pig,Tweety,Daffy Duck,Porky Pig,Road Runner,Wile E. Coyote,Sylvester,Jerry Mouse'],
+['krall','Krallar & Liderler','Tarihin büyükleri','👑','Lider','Julius Caesar,Alexander the Great,Genghis Khan,Attila,Timur,Saladin,Napoleon,Winston Churchill,Abraham Lincoln,Nelson Mandela,Mahatma Gandhi,Martin Luther King Jr.,Ramesses II,Tutankhamun,Louis XIV,Henry VIII,Catherine the Great'],
+['osman','Osmanlı Padişahları','Cihan devleti','🕌','Padişah','Osman Gazi,Orhan Gazi,I. Murad,Yıldırım Bayezid,Fatih Sultan Mehmet,Yavuz Sultan Selim,Kanuni Sultan Süleyman,IV. Murad,II. Abdülhamid,III. Selim,II. Mahmud,I. Ahmed'],
+['bilim','Bilim İnsanları','Dahiler','🔬','Bilim İnsanı','Albert Einstein,Isaac Newton,Galileo Galilei,Charles Darwin,Stephen Hawking,Nikola Tesla,Marie Curie,Thomas Edison,Alan Turing,Ada Lovelace,Carl Sagan,Aziz Sancar,Cahit Arf,Ali Kuşçu,Uğur Şahin,Özlem Türeci,Neil deGrasse Tyson'],
+['giris','Girişimciler','İş dünyası','💼','Girişimci','Elon Musk,Steve Jobs,Bill Gates,Mark Zuckerberg,Jeff Bezos,Jack Ma,Larry Page,Sergey Brin,Warren Buffett,Henry Ford,Walt Disney,Hamdi Ulukaya,Vehbi Koç,Sam Altman'],
+['tyaz','Türk Yazar & Şairler','Edebiyat','📚','Yazar','Nazım Hikmet,Orhan Pamuk,Yaşar Kemal,Aziz Nesin,Sabahattin Ali,Cemal Süreya,Orhan Veli Kanık,Oğuz Atay,Elif Şafak,Ahmet Hamdi Tanpınar,Yahya Kemal Beyatlı,Mehmet Akif Ersoy,Ahmet Ümit,Ayşe Kulin'],
+['dyaz','Dünya Yazarları','Dünya edebiyatı','✍️','Yazar','William Shakespeare,Victor Hugo,Fyodor Dostoevsky,Franz Kafka,Agatha Christie,J. K. Rowling,George Orwell,Ernest Hemingway,Leo Tolstoy,Mark Twain,Stephen King,Jane Austen,Charles Dickens,Edgar Allan Poe,Jules Verne'],
+['ressam','Ressamlar','Sanat dünyası','🎨','Ressam','Pablo Picasso,Vincent van Gogh,Leonardo da Vinci,Michelangelo,Claude Monet,Salvador Dalí,Frida Kahlo,Rembrandt,Andy Warhol,Osman Hamdi Bey,Fikret Mualla,Abidin Dino,Banksy,Edvard Munch'],
+['besteci','Besteciler','Klasik & film müziği','🎻','Besteci','Wolfgang Amadeus Mozart,Ludwig van Beethoven,Johann Sebastian Bach,Frédéric Chopin,Pyotr Ilyich Tchaikovsky,Antonio Vivaldi,Franz Schubert,Johannes Brahms,Richard Wagner,Claude Debussy,Fazıl Say,İdil Biret,Hans Zimmer,Ennio Morricone,Ludovico Einaudi,Yanni'],
+['yonet','Yönetmenler','Perdenin arkası','🎥','Yönetmen','Christopher Nolan,Steven Spielberg,Quentin Tarantino,Martin Scorsese,Tim Burton,James Cameron,Alfred Hitchcock,Stanley Kubrick,Hayao Miyazaki,Nuri Bilge Ceylan,Fatih Akın,Ferzan Özpetek,Yılmaz Güney,Zeki Demirkubuz,Ridley Scott'],
+['yesil','Yeşilçam','Türk sinemasının efsaneleri','📽️','Yeşilçam','Kemal Sunal,Adile Naşit,Münir Özkul,Fatma Girik,Hülya Koçyiğit,Ayhan Işık,Sadri Alışık,Zeki Alasya,Metin Akpınar,Halit Akçatepe,Filiz Akın,Kadir İnanır,Ediz Hun,Tarık Akan,Cüneyt Arkın,Türkan Şoray'],
+['tgenc','Yeni Nesil Oyuncular','Güncel dizi yüzleri','📱','Oyuncu','Kerem Bürsin,Hazal Kaya,Neslihan Atagül,Alina Boz,Can Yaman,Demet Özdemir,Afra Saraçoğlu,Ahmet Kural,Özge Gürel,Bensu Soral,Mert Ramazan Demir,Aras Bulut İynemli,Burcu Özberk,Hilal Altınbilek,Birce Akalay,Çağatay Ulusoy'],
+['sunucu','Sunucular','Ekranın tanıdık yüzleri','📺','Sunucu','Acun Ilıcalı,Müge Anlı,Esra Erol,Seda Sayan,Okan Bayülgen,Beyazıt Öztürk,Ece Üner,Oğuzhan Uğur,Hülya Avşar,Gülben Ergen,Ali Kırca'],
+['nba','Basketbol','NBA & Türk basketbolu','🏀','Basketbolcu','LeBron James,Michael Jordan,Stephen Curry,Kevin Durant,Kobe Bryant,Magic Johnson,Larry Bird,Giannis Antetokounmpo,Luka Dončić,Nikola Jokić,Hedo Türkoğlu,Enes Kanter,Ersan İlyasova,Cedi Osman,Alperen Şengün,Dirk Nowitzki,Tim Duncan'],
+['tfut','Türk Futbolcular','Milli yıldızlar','🇹🇷','Futbolcu','Hakan Şükür,Arda Turan,Burak Yılmaz,Hakan Çalhanoğlu,Arda Güler,Emre Belözoğlu,Rüştü Reçber,Tuncay Şanlı,Nihat Kahveci,Yıldıray Baştürk,Cenk Tosun,Kenan Yıldız,Merih Demiral,Ozan Kabak,İlkay Gündoğan,Mesut Özil,Hamit Altıntop,Tugay Kerimoğlu,Metin Oktay'],
+['dfut','Dünya Futbol Efsaneleri','Efsane oyuncular','🌍','Futbolcu','Pelé,Diego Maradona,Johan Cruyff,Zinedine Zidane,Ronaldo Nazário,Franz Beckenbauer,Paolo Maldini,Thierry Henry,David Beckham,Gianluigi Buffon,Andrés Iniesta,Xavi,Luka Modrić,Robert Lewandowski,Mohamed Salah,Kevin De Bruyne,Karim Benzema'],
+['f1','Motor Sporları','F1 & MotoGP','🏎️','Pilot','Lewis Hamilton,Max Verstappen,Michael Schumacher,Ayrton Senna,Sebastian Vettel,Fernando Alonso,Kimi Räikkönen,Charles Leclerc,Valentino Rossi,Kenan Sofuoğlu,Toprak Razgatlıoğlu,Cem Bölükbaşı,Lando Norris,Juan Manuel Fangio'],
+['dovus','Dövüş & Güreş','Ring ve minder','🥋','Dövüşçü','Mike Tyson,Muhammad Ali,Conor McGregor,Khabib Nurmagomedov,Bruce Lee,Jackie Chan,Dwayne Johnson,John Cena,Floyd Mayweather,Manny Pacquiao,Jon Jones,Ronda Rousey,Chuck Norris,Jean-Claude Van Damme,Hamza Yerlikaya,Rıza Kayaalp,Taha Akgül,Halil Mutlu'],
+['diva','Dünya Divaları','Kadın sesler','💃','Diva','Whitney Houston,Celine Dion,Mariah Carey,Tina Turner,Cher,Barbra Streisand,Amy Winehouse,Shania Twain,Alanis Morissette,Janet Jackson,Diana Ross,Aretha Franklin,Miley Cyrus,Lana Del Rey,Doja Cat,Selena Gomez,Olivia Rodrigo,Sabrina Carpenter'],
+['erk','Erkek Pop Yıldızları','Dünya sahnesi','🕺','Pop','Elvis Presley,Frank Sinatra,Elton John,George Michael,Prince,Justin Timberlake,Shawn Mendes,Charlie Puth,Sam Smith,Zayn Malik,Niall Horan,Louis Tomlinson,Liam Payne,Lewis Capaldi,Michael Bublé,Robbie Williams,Phil Collins,Sting'],
+['bandlar','Efsane Rock Grupları','Gruplar','🎸','Grup','Queen,The Beatles,Led Zeppelin,Pink Floyd,The Rolling Stones,AC/DC,Metallica,Nirvana,Linkin Park,U2,Red Hot Chili Peppers,Aerosmith,Black Sabbath,Iron Maiden,Foo Fighters,Green Day,Radiohead,Oasis,Muse,Coldplay,Imagine Dragons'],
+['popg','Pop Grupları','Efsane pop grupları','🎶','Grup','Backstreet Boys,NSYNC,One Direction,Spice Girls,Little Mix,Jonas Brothers,Take That,Westlife,Boyzone,Fifth Harmony,ABBA,Bee Gees,Boney M.,Wham!,A-ha'],
+['kgrup','K-Pop Grupları','Kore dalgası','🎤','K-Pop','BTS,Blackpink,Twice,EXO,Stray Kids,NewJeans,Seventeen,Red Velvet,ITZY,Aespa,IVE,Tomorrow X Together,Enhypen,Ateez,Big Bang,Super Junior,Shinee,2NE1,Mamamoo,Le Sserafim,Monsta X'],
+['latin2','Latin','Latin yıldızları','🌶️','Latin','Shakira,Bad Bunny,J Balvin,Ricky Martin,Daddy Yankee,Maluma,Karol G,Jennifer Lopez,Enrique Iglesias,Luis Fonsi,Anitta,Ozuna,Pitbull,Marc Anthony,Gloria Estefan,Selena'],
+['arab','Arabesk','Arabesk sesleri','🥀','Arabesk','Müslüm Gürses,Ferdi Tayfur,Orhan Gencebay,İbrahim Tatlıses,Ahmet Kaya,Bergen,Emrah,Hakan Altun,Ebru Gündeş,Kibariye,Cengiz Kurtoğlu,Azer Bülbül,Küçük Ceylan,Mahsun Kırmızıgül,Selami Şahin,Ümit Besen'],
+['nost','Nostalji Pop','90lar & 2000ler','📼','Nostalji','Mustafa Sandal,Burak Kut,Yonca Evcimik,Işın Karaca,Serdar Ortaç,Sibel Can,Rafet El Roman,Hakan Peker,Murat Kekilli,Levent Yüksel,Nilüfer,Ferhat Göçer,Pınar Aylin,Gülben Ergen,Ozan Doğulu,Mirkelam'],
+['yeni','Yeni Nesil Şarkıcılar','Güncel pop','✨','Pop','Edis,Simge,Aleyna Tilki,Zeynep Bastık,Buray,Oğuzhan Koç,Mert Demir,Semicenk,Emre Aydın,Gökhan Türkmen,Irmak Arıcı,Emir Can İğrek,Melek Mosso,Mabel Matiz,Reynmen,Cem Adrian'],
+['model','Model & Moda','Podyum ve sosyal medya','📸','Model','Kim Kardashian,Kylie Jenner,Kendall Jenner,Paris Hilton,Gigi Hadid,Bella Hadid,Cara Delevingne,Naomi Campbell,Kate Moss,Cindy Crawford,Tyra Banks,Heidi Klum,Adriana Lima'],
+['astro','Kaşifler & Astronotlar','Keşfedenler','🚀','Kaşif','Neil Armstrong,Buzz Aldrin,Yuri Gagarin,Valentina Tereshkova,Alper Gezeravcı,Tuva Atasever,Christopher Columbus,Marco Polo,Ferdinand Magellan,Ibn Battuta,Evliya Çelebi,Piri Reis,Amerigo Vespucci,Jacques Cousteau,Edmund Hillary,Roald Amundsen'],
+['sef','Şefler','Mutfağın yıldızları','👨‍🍳','Şef','Gordon Ramsay,Nusret Gökçe,Burak Özdemir,Jamie Oliver,Anthony Bourdain,Mehmet Yalçınkaya,Maksut Aşkar,Somer Sivrioğlu,Arda Türkmen,Danilo Zanna,Guy Fieri,Nigella Lawson,Julia Child']
+].forEach(a=>CE[a[0]]=CL(a[1],a[2],a[3],a[4],a[5]));
 let AH=[];try{AH=JSON.parse(localStorage.auh||'[]')}catch(e){}
 const myId=()=>host?'host':(peer&&peer.id),stars=n=>'★'.repeat(n)+'☆'.repeat(5-n),
 ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('').toLocaleUpperCase('tr'),
 aSend=o=>host?hrecv(o,'host'):hc.send(o),
 avt=c=>`<div class=av>${esc(ini(c.n))}${c.img?`<img src="${esc(c.img)}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`,
 plist=()=>Object.entries(P).map(([id,p])=>`<div style="padding:6px 0;border-bottom:1px solid var(--line)"><div class=pr style="border:0;padding:4px"><span>${cw(p)}${ava(p)} ${esc(p.n)}${id==myId()?' <small style="color:var(--m)">(sen)</small>':''}</span><b>$${p.m}</b></div><div>${(p.it||[]).map(x=>`<span class=chip>${esc(x.n)} ${'★'.repeat(x.st)}</span>`).join('')}</div></div>`).join('');
-const auSet=()=>`<div class=card><h2><b>1</b> Ünlü kategorisi</h2><div class=grid>${Object.entries(CE).map(([k,g])=>`<button class="tile ${cfg.ac.includes(k)?'on':''}" data-ac="${k}"><span class=e>${g.e}</span><b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div></div>
+const auSet=()=>`<div class=card><h2><b>1</b> Ünlü kategorisi · ${Object.keys(CE).length}</h2><div class=row style="margin-bottom:10px"><input id=acq placeholder="Kategori ara…"><button class="btn ghost" id=acall style="width:auto">Hepsi</button><button class="btn ghost" id=acr style="width:auto">🎲 5</button></div><div class=grid style="max-height:430px;overflow:auto;padding:4px">${Object.entries(CE).map(([k,g])=>`<button class="tile ${cfg.ac.includes(k)?'on':''}" data-ac="${k}"><span class=e>${g.e}</span><b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div></div>
 <div class=card><b>Nasıl oynanır?</b><p class=m style="margin:8px 0 0">Herkes <b>$${AUC}</b> ile başlar. Oyuncu başına ${AUW} + 4 yedek ünlü sırayla açık arttırmaya çıkar. Teklifi yükselt, rakip pas geçerse ya da süre dolarsa en yüksek teklifi veren alır ve parasını öder. Her ünlü yıldızı kadar puan kazandırır. <b>${AUW} isme</b> ulaşan oyuncu artık teklif veremez, sıradaki ünlüler diğerlerine gider. Herkes ${AUW} isme ulaşınca oyun biter; en çok yıldızı toplayan kazanır, eşitlikte kalan para bakılır. Tek başına başlarsan rakibin 🤖 Bot olur.</p></div>`;
 
 /* Ünlü fotoğrafı: Wikipedia (sayfa + arama) → Deezer sanatçı resmi → (üyeler için) grubun resmi. Resimsiz ünlü çıkmasın diye eksikler yenisiyle değişir */
-const FC={};try{Object.assign(FC,JSON.parse(localStorage.fc1||'{}'))}catch(e){}
+const FC={};try{Object.assign(FC,JSON.parse(localStorage.fc2||'{}'))}catch(e){}
 const BIO=/karakter|character|fictional|futbolcu|footballer|athlete|sporcu|basketbolcu|basketball|tennis|boxer|sprinter|driver|swimmer|golfer|komedyen|comedian|yazar|writer|youtuber|streamer|internet|mitoloji|mytholog|god|goddess|tanrı|video game|anime|manga|cartoon|çizgi|superhero|süper kahraman|film|series|dizi|sultan|emperor|physicist|scientist|bilim|inventor|queen|king|general|poet|şair|president|architect|mimar|DJ|producer|sunucu|presenter|model|hero|villain|mouse|duck|detective|wizard|pirate|şarkıcı|rapçi|müzisyen|besteci|söz yazarı|solist|grup|oyuncu|sanatçı|singer|rapper|musician|songwriter|vocalist|band|actor|actress|dancer|idol/i,
 tm=(t,n)=>{const a=norm(t),b=norm(n);return a==b||a.startsWith(b+' ')||b.split(' ').every(w=>a.includes(w))||lev(a,b)<=Math.max(1,Math.floor(b.length/6))},
 WQ={'Ceza':['Ceza (rapçi)','Ceza (rapper)'],'Hadise':['Hadise Açıkgöz','Hadise'],'Mero':['Mero (rapçi)'],'Sıla':['Sıla Gençoğlu'],'Edis':['Edis (şarkıcı)'],'Simge':['Simge Sağın'],'Tarkan':['Tarkan Tevetoğlu','Tarkan']};
@@ -441,21 +517,22 @@ if(d.type=='disambiguation'||!d.thumbnail)return'';if(!tm(d.title||'',t.replace(
 async function wsearch(lang,q,name){try{const r=await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=6&gsrsearch=${encodeURIComponent(q)}&prop=pageimages|description&piprop=thumbnail&pithumbsize=500`);
 const d=await r.json(),ps=Object.values((d.query||{}).pages||{}).sort((a,b)=>a.index-b.index);for(const p of ps)if(p.thumbnail&&tm(p.title,name)&&BIO.test(p.description||''))return p.thumbnail.source;return''}catch(e){return''}}
 async function dzPic(name){try{const r=await jp('https://api.deezer.com/search/artist?limit=5&q='+encodeURIComponent(name)),a=(r.data||[]).find(x=>norm(x.name)==norm(name));return a?(a.picture_big||a.picture_medium||''):''}catch(e){return''}}
-async function face(c){if(c.k=='tmem'){try{const id=await findId(c.sub);if(id){const r=await jp('https://api.deezer.com/artist/'+id),u=r.picture_big||r.picture_medium||'';if(u){c.img=u;c.grp=1;return}}}catch(e){}}
-if(FC[c.n]&&c.k!='tmem'){c.img=FC[c.n];return}
+const GP={},MUSIC=new Set(['tsing','trock','yrock','ypop','trap','yrap','kpop','dj','halk','diva','erk','bandlar','popg','kgrup','latin2','arab','nost','yeni','besteci']);
+const grpImg=s=>GP[s]||(GP[s]=(async()=>{try{const id=await findId(s);if(id){const r=await jp('https://api.deezer.com/artist/'+id),u=r.picture_xl||r.picture_big||'';if(u)return u}}catch(e){}
+for(const q of[s+' (müzik grubu)',s+' müzik grubu',s+' (band)',s+' Turkish pop group'])for(const l of['tr','en']){const u=await wsearch(l,q,s);if(u)return u}return''})());
+async function face(c){if(c.k=='tmem'){const u=await grpImg(c.sub);if(u){c.img=u;c.grp=1}return}
+if(FC[c.n]){c.img=FC[c.n];return}
 let u='';for(const t of WQ[c.n]||[c.n]){u=await wiki('tr',t)||await wiki('en',t);if(u)break}
-const ex=c.k=='tmem'?' '+c.sub:'';
-if(!u)u=await wsearch('tr',c.n+ex,c.n)||await wsearch('en',c.n+ex,c.n);
-if(!u)u=await dzPic(c.n);
+if(!u)u=await wsearch('tr',c.n,c.n)||await wsearch('en',c.n,c.n);
+if(!u&&MUSIC.has(c.k))u=await dzPic(c.n);
 if(!u&&c.k=='tsing'){const id=await findId(c.n);if(id){const r=await jp('https://api.deezer.com/artist/'+id);u=r.picture_big||r.picture_medium||''}}
-if(u){c.img=u;FC[c.n]=u;try{localStorage.fc1=JSON.stringify(FC)}catch(e){}return}
-if(c.k=='tmem'){const id=await findId(c.sub);if(id){const r=await jp('https://api.deezer.com/artist/'+id);u=r.picture_big||r.picture_medium||'';if(u){c.img=u;c.grp=1}}}}
+if(u){c.img=u;FC[c.n]=u;try{localStorage.fc2=JSON.stringify(FC)}catch(e){}}}
 async function astart(){inGame=1;rv=1;bc({t:'au_load'});
 if(Object.keys(P).length<2)P.bot={n:'Bot',av:'🤖',s:0,bot:1};
 Object.values(P).forEach(p=>{p.m=AUC;p.it=[];p.s=0;p.d=0;p.w5=0});AUN=Object.keys(P).length*AUW+4;
 const all=[...new Map(shuf(cfg.ac.flatMap(k=>CE[k].l.map(x=>({n:x[0],sub:x[1],st:x[2],k})))).map(c=>[c.n,c])).values()],fresh=all.filter(c=>!AH.includes(c.n)),src=fresh.length>=AUN*2?fresh:all,cs=[],cnt={};
-const kk=Math.ceil(AUN/10),Q={5:2*kk,4:3*kk,3:3*kk,2:2*kk};for(const c of src){if(cs.length>=AUN)break;if(!Q[c.st]||(c.k=='tmem'&&(cnt[c.sub]||0)>=2*kk))continue;Q[c.st]--;cnt[c.sub]=(cnt[c.sub]||0)+1;cs.push(c)}
-for(const c of src.concat(all)){if(cs.length>=AUN)break;if(!cs.includes(c))cs.push(c)}const rc=c=>Promise.race([face(c),new Promise(r=>setTimeout(r,7000))]).catch(()=>{});
+const kk=Math.ceil(AUN/10),Q={5:2*kk,4:3*kk,3:3*kk,2:2*kk};for(const c of src){if(cs.length>=AUN)break;if(!Q[c.st]||(c.k=='tmem'&&(cnt[c.sub]||0)>=3*kk))continue;Q[c.st]--;cnt[c.sub]=(cnt[c.sub]||0)+1;cs.push(c)}
+for(const c of src.concat(all)){if(cs.length>=AUN)break;if(!cs.includes(c))cs.push(c)}const rc=c=>Promise.race([face(c),new Promise(r=>setTimeout(r,12000))]).catch(()=>{});
 await Promise.all(cs.map(rc));
 {let ex=shuf(src.filter(x=>!cs.includes(x))),t=0;while(cs.some(c=>!c.img)&&ex.length&&t++<3){const bad=cs.filter(c=>!c.img),rep=ex.splice(0,bad.length+3);await Promise.all(rep.map(rc));
 bad.forEach(b=>{const j=rep.findIndex(r=>r.img);if(j>=0){cs[cs.indexOf(b)]=rep[j];rep.splice(j,1)}})}}
@@ -501,7 +578,7 @@ scr(`<div class=hd><span class=pill>Tur ${AV.i+1}/${AV.cs.length}</span><span cl
 <h2>Oyuncular</h2><div class=card>${plist()}</div>`,'Açık Arttırma · Tur '+(AV.i+1)+'/'+AV.cs.length);
 $$('[data-b]').forEach(b=>b.onclick=()=>aSend({t:'au_bid',amt:+b.dataset.b}));$('#ap').onclick=()=>aSend({t:'au_pass'});
 const tk=()=>{const r=Math.max(0,AV.dl-Date.now()),t=$('#atm'),b=$('#abar');if(t)t.textContent='⏱ '+Math.ceil(r/1000)+' sn';if(b)b.style.width=Math.min(100,100*r/AV.tot)+'%'};tk();tint=setInterval(tk,150)}
-function auS(){clearInterval(tint);const c=AV.cs[AV.i],w=P[AV.w];
+function auS(){clearInterval(tint);if(AV.w&&AV.w==myId())setTimeout(()=>burst('🔨'),50);const c=AV.cs[AV.i],w=P[AV.w];
 scr(`<div class=hd><span class=pill>Tur ${AV.i+1}/${AV.cs.length}</span><span class=mode>💸 Açık Arttırma</span><span class=pill>${w?'SATILDI':'SATILMADI'}</span></div>
 <div class="card c">${avt(c)}<h3 style="font-size:24px">${esc(c.n)}</h3><div class=stars>${stars(c.st)}</div>${AV.over&&w?`<div class="pill" style="display:inline-block;margin:6px 0;background:var(--grad);color:var(--on);font-weight:700">🏁 Herkes ${AUW} isme ulaştı · oyun bitiyor</div>`:''}${w?`<div class=res style="font-size:44px">🔨</div>${AV.fr?`<h3>🎲 Kimse teklif vermedi</h3><p class=m>Rastgele <b>${ava(w)+' '+esc(w.n)}</b> kazandı · bedava · +${c.st} puan</p>`:`<h3>${ava(w)+' '+esc(w.n)} aldı</h3><p class=m>$${AV.price} ödedi · +${c.st} puan</p>`}`:`<div class=res style="font-size:44px">🤷</div><h3>Kimse almadı</h3>`}</div>
 <h2>Durum</h2><div class=card>${plist()}</div>`+(host?`<button class="btn ghost" id=nx>${AV.over?'🏆 Sonuçlara geç':'⏭ Sonraki'}</button>`:`<p class="c m">${AV.over?'👑 Sonuçlara oda sahibi geçecek…':'👑 Sıradaki ünlüyü oda sahibi başlatır…'}</p>`),'Açık Arttırma · Tur '+(AV.i+1)+'/'+AV.cs.length);
@@ -538,33 +615,44 @@ const b2d=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f
 async function cutCurrent(){const src=me.big;if(!src||CUTBUSY)return;CUTBUSY=1;paint();note('✂️ Arka plan siliniyor… (ilk seferde model iner, bir dakika sürebilir)');
 try{const d=await b2d(await rmbg(src,p=>note('✂️ Model iniyor… %'+p)));setPhoto(d,true,'');note('Arka plan silindi ✅ Şimdi renk çarkından arka planı seç.')}catch(e){note('Arka plan silinemedi (internet/engelleyici?). Fotoğraf olduğu gibi kullanılıyor.')}CUTBUSY=0;paint()}
 function cutAll(){}
-async function cutAll_old(){if(CUTBUSY)return;CUTBUSY=1;paint();const bt=$('#cutall');if(bt)bt.style.display='none';
+async function cutAll_unused(){if(CUTBUSY)return;CUTBUSY=1;paint();const bt=$('#cutall');if(bt)bt.style.display='none';
 try{for(const n of PRE){const p=PS[n];if(!p||!p.src||p.cut)continue;p.busy=1;renderPres();
 try{const d=await b2d(await rmbg(p.src,q=>note('✂️ Ünlülerin arka planı siliniyor… model %'+q)));
 await new Promise(r=>toCan(d,256,o=>{p.cut=o||d;r()}));CUTC[n]=p.cut;try{localStorage.cut1=JSON.stringify(CUTC)}catch(e){}
 if(me.pre==n)setPhoto(p.cut,true,n)}finally{p.busy=0;renderPres()}}
 note('Ünlülerin arka planları silindi ✅')}catch(e){note('Arka plan silme çalışmadı, orijinal fotoğraflar gösteriliyor. (İnterneti kontrol et)');if(bt)bt.style.display=''}CUTBUSY=0;paint()}
 async function loadPres(){await Promise.all(PRE.map(async n=>{if(!PS[n])PS[n]={src:'',cut:CUTC[n]||''};const p=PS[n];if(!p.src){p.src=FC[n]||'';
-if(!p.src){for(const t of WQ[n]||[n]){p.src=await wiki('tr',t)||await wiki('en',t);if(p.src)break}if(!p.src)p.src=await wsearch('tr',n,n)||await dzPic(n);if(p.src){FC[n]=p.src;try{localStorage.fc1=JSON.stringify(FC)}catch(e){}}}}
+if(!p.src){for(const t of WQ[n]||[n]){p.src=await wiki('tr',t)||await wiki('en',t);if(p.src)break}if(!p.src)p.src=await wsearch('tr',n,n)||await dzPic(n);if(p.src){FC[n]=p.src;try{localStorage.fc2=JSON.stringify(FC)}catch(e){}}}}
 renderPres()}));
 if(PRE.some(n=>PS[n].src&&!PS[n].cut)){const c=navigator.connection;if(c&&(c.saveData||c.type=='cellular')){const b=$('#cutall');if(b){b.style.display='';b.onclick=cutAll;note('Mobil veride ünlülerin arka planını silmek ~40 MB model indirir. İstersen ✂️ butonuna bas.')}}else cutAll()}}
 
 const FACES=Array.from('😎🤠🥸🤩😏🧐🤓😜🤡👽🤖👻🐱🐶🦊🐼🦁🐸🐵🦄🐙🦖🐧🦉🐲'),
 LT=[['🎤','Pop Yıldızı','#ff6ec4','#7873f5'],['🎸','Rock Efsanesi','#434343','#ff512f'],['🎧','DJ','#11998e','#38ef7d'],['🎬','Oyuncu','#232526','#f7971e'],['👑','Süperstar','#f7971e','#ffd200'],['⚽','Futbolcu','#1d976c','#4be08a'],['🎮','Gamer','#4776e6','#8e54e9'],['📸','Fenomen','#ee0979','#ff6a00'],['🏆','Şampiyon','#c79081','#dfa579'],['🪩','Disko','#654ea3','#eaafc8']],
 svgU=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+s+'</svg>'),
-lavSrc=(i,j)=>{const T=LT[j];return svgU(`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T[2]}"/><stop offset="1" stop-color="${T[3]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="62" font-size="54" text-anchor="middle">${FACES[i]}</text><text x="78" y="34" font-size="24" text-anchor="middle">${T[0]}</text><text x="50" y="92" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">${T[1]}</text>`)};
-function openLib(){let tab=0;const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:14px';
-const draw=()=>{o.innerHTML=`<div class="card" style="width:min(720px,100%);max-height:88vh;overflow:auto;margin:0"><div class=hd><h3>🖼️ Fotoğraf Kütüphanesi · 250</h3><button class="btn ghost" id=lx style="width:auto;padding:8px 14px">✕</button></div><div class=tabs>${LT.map((t,j)=>`<button class="${j==tab?'on':''}" data-lt=${j}>${t[0]} ${t[1]}</button>`).join('')}</div><div class=lgrid>${FACES.map((f,i)=>`<button class=lav data-li=${i}><img src="${lavSrc(i,tab)}" alt=""></button>`).join('')}</div></div>`;
-o.querySelector('#lx').onclick=()=>o.remove();o.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{tab=+b.dataset.lt;draw()});o.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{setPhoto(lavSrc(+b.dataset.li,tab),false,'');note('Avatar seçildi ✅ İstersen renk çarkıyla arka planı değiştir.');o.remove()})};
+lavSrc=(i,j)=>{const T=LT[j];return svgU(`<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T[2]}"/><stop offset="1" stop-color="${T[3]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="50" dy=".35em" font-size="54" text-anchor="middle">${FACES[i]}</text><text x="78" y="34" font-size="24" text-anchor="middle">${T[0]}</text><text x="50" y="92" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">${T[1]}</text>`)};
+function openLib(){let mode='e',tab=0,ck=Object.keys(CE).filter(k=>k!='tmem'),ct=ck[0];const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:50;background:#000b;display:grid;place-items:center;padding:14px';
+const loadC=async()=>{const k=ct,bs=[...o.querySelectorAll('[data-n]')];let i=0;const w=async()=>{while(i<bs.length){const b=bs[i++];if(ct!=k||mode!='c'||!b.isConnected)return;const c={n:b.dataset.n,k};try{await face(c)}catch(e){}if(c.img&&b.isConnected){b.dataset.u=c.img;b.innerHTML=`<img src="${esc(c.img)}" alt="" style="object-position:50% 20%"><small>${esc(c.n)}</small>`;b.style.display=''}}};await Promise.all([w(),w(),w(),w(),w()]);const nt=o.querySelector('#lnote');if(nt&&ct==k)nt.textContent=''};
+const draw=()=>{const E=mode=='e';o.innerHTML=`<div class="card" style="width:min(760px,100%);max-height:90vh;overflow:auto;margin:0"><div class=hd><h3>🖼️ Fotoğraf Kütüphanesi</h3><button class="btn ghost" id=lx style="width:auto;padding:8px 14px">✕</button></div><div class=seg style="margin:10px 0"><button class="${E?'on':''}" data-md=e>😎 Emojiler · 250</button><button class="${E?'':'on'}" data-md=c>🌟 Ünlüler · ${ck.reduce((a,k)=>a+CE[k].l.length,0)}</button></div><div class=tabs>${E?LT.map((t,j)=>`<button class="${j==tab?'on':''}" data-lt=${j}>${t[0]} ${t[1]}</button>`).join(''):ck.map(k=>`<button class="${k==ct?'on':''}" data-ck=${k}>${CE[k].e} ${CE[k].n}</button>`).join('')}</div>${E?'':'<p class="m" id=lnote style="margin:4px 0 8px">Wikipedia\'dan fotoğraflar yükleniyor…</p>'}<div class=lgrid>${E?FACES.map((f,i)=>`<button class=lav data-li=${i}><img src="${lavSrc(i,tab)}" alt=""></button>`).join(''):CE[ct].l.map(x=>`<button class=lav data-n="${esc(x[0])}" style="display:none"></button>`).join('')}</div></div>`;
+o.querySelector('#lx').onclick=()=>o.remove();
+o.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{mode=b.dataset.md;draw()});
+o.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{tab=+b.dataset.lt;draw()});
+o.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{ct=b.dataset.ck;draw()});
+o.querySelectorAll('[data-li]').forEach(b=>b.onclick=()=>{setPhoto(lavSrc(+b.dataset.li,tab),false,'');note('Avatar seçildi ✅');o.remove()});
+o.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!b.dataset.u)return;setPhoto(b.dataset.u,false,'');note(b.dataset.n+' seçildi ✅');o.remove()});
+if(!E)loadC()};
 o.onclick=e=>{if(e.target==o)o.remove()};draw();document.body.append(o)}
-function openEmoji(){const v=prompt('Emoji yaz (örn: 🦄 veya 🎤🔥):');if(!v||!v.trim())return;const a=Array.from(v.trim()).slice(0,3),sz=[64,40,28][a.length-1];setPhoto(svgU(`<text x="50" y="${50+sz*.35}" font-size="${sz}" text-anchor="middle">${a.join('')}</text>`),false,'');note('Emoji avatar seçildi ✅')}
-function profInit(){wheel();renderPres();knobAt();paint();
-$('#lm').value=me.lm||0;$('#lm').oninput=e=>{me.lm=+e.target.value;if(me.wh)applyCol();else{persist()}};
-$('#bav').onclick=$('#upb').onclick=()=>$('#fi').click();
+function openEmoji(){const v=prompt('Emoji yaz (örn: 🦄 veya 🎤🔥):');if(!v||!v.trim())return;const a=Array.from(v.trim()).slice(0,3),sz=[64,40,28][a.length-1];setPhoto(svgU(`<text x="50" y="50" dy=".35em" font-size="${sz}" text-anchor="middle">${a.join('')}</text>`),false,'');note('Emoji avatar seçildi ✅')}
+function profInit(){if(me.cut||me.bg||me.wh){if(me.cut){me.big=me.img=''}me.cut=false;me.bg='';me.wh=null;me.lm=0;persist()}paint();
+
+$('#bav').onclick=openLib;$('#upb').onclick=()=>$('#fi').click();
 $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setPhoto(r.result,false,'');note('Fotoğraf eklendi 📷 Çarkla arka plan rengi seç.')};r.readAsDataURL(f);e.target.value=''};
 $('#libb').onclick=openLib;$('#emb').onclick=openEmoji;
-$('#rstb').onclick=()=>{me.big=me.img=me.bg=me.pre='';me.cut=false;me.wh=null;me.lm=0;$('#lm').value=0;persist();knobAt();renderPres();note('Profil sıfırlandı.')};
-loadPres()}
+$('#rstb').onclick=()=>{me.big=me.img=me.bg=me.pre='';me.cut=false;me.wh=null;me.lm=0;persist();paint();note('Profil sıfırlandı.')};
+}
 
+function shk(){const a=$('#app');if(!a)return;a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+function burst(p){const d=document.createElement('div');d.className='pts-pop';d.textContent=typeof p=='number'?'+'+p:p;document.body.append(d);setTimeout(()=>d.remove(),1300);
+for(let i=0;i<(p>=150?36:20);i++){const c=document.createElement('i');c.className='cf';const a=Math.random()*6.28,r=120+Math.random()*220;c.style.cssText=`background:${pick(['#ff4fa3','#ffb84d','#22d3ee','#3ef2b0','#fff','#7c3aed'])};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-60}px;--r:${rnd(720)}deg`;document.body.append(c);setTimeout(()=>c.remove(),1400)}}
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.key.length!=1)return;if(typeof L!='undefined'&&L&&L.key&&!L.d)L.key(e.key)});
 home();
 </script></body></html>
