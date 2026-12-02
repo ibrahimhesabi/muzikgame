@@ -172,6 +172,14 @@ body:before{background:#0fb5a6}body:after{background:#f6b73c;opacity:.14}
 .wqs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;max-height:96px;overflow:auto}.wqs button{font-size:12.5px;padding:6px 10px;border-radius:99px;background:#ffffff14}.wqs button:hover{background:var(--a)}
 .wmy{display:flex;gap:12px;align-items:center}.wmy .fc{width:72px;flex:none;cursor:default}
 @media(max-width:620px){.wbo{grid-template-columns:repeat(4,1fr)}}
+.wbo{background:linear-gradient(160deg,#e5383b,#a4161a);gap:10px;padding:16px;border-radius:22px}
+.fc{perspective:900px;border-radius:12px;background:#0004;box-shadow:inset 0 3px 8px #0007}
+.fc>div{transform-origin:50% 50%;transition:transform .55s cubic-bezier(.3,1.2,.4,1)}
+.fc.dn>div{transform:rotateY(180deg)}
+.fc b{border:0;border-radius:12px;box-shadow:0 4px 10px #0006}
+.fc b em{background:linear-gradient(#1e3a8a,#1d4ed8);color:#fff;font-size:11px;line-height:1.05}
+.fc u{transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#1e3a8a 0 8px,#1d4ed8 8px 16px);border-radius:12px;box-shadow:0 4px 10px #0006;font-size:30px}
+.fc:not(.dn):hover>div{transform:translateY(-4px)}.fc.dn:hover>div{transform:rotateY(180deg)}
 </style></head><body><div class="shell"><aside class="side" id="side"><div class="me"><div class="mav" id="mav"></div><div class="mn" id="mn"></div></div><div class="sinfo" id="sinfo"></div><div class="sidepl" id="sidepl"></div><div id="vol"><button id="vm" aria-label="Sessiz"></button><input type="range" id="vr" min="0" max="100" aria-label="Ses"></div></aside><main class="panel"><div id="app"></div></main></div>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
@@ -729,13 +737,21 @@ if(/(iki kelime|soyad|soyisim)/.test(t))m.push(['iki kelimelik isim',c=>/ /.test
 [[/kpop|koreli|kore /,'K-Pop',['kpop']],[/ (rap|hip ?hop|hiphop)/,'Rap',['trap','yrap']],[/rock/,'Rock',['trock','yrock']],[/arabesk/,'Arabesk',['arab']],[/(halk|sanat muzi)/,'Halk/Sanat',['halk']],[/(dance|elektronik| dj )/,'Dance',['dance']],[/latin/,'Latin',['latin']],[/(nostalji|80|90)/,'Nostalji',['nost','r80']],[/ pop /,'Pop',['tpop','tnew','ypop']]].forEach(([r,n,g])=>r.test(t)&&m.push([n,c=>gg(c,g)]));
 if(/yabanci/.test(t))m.push(['yabancı',c=>!c.tr]);else if(/(turk|yerli)/.test(t))m.push(['Türk',c=>c.tr]);
 return m.length?{ok:1,y:m.every(a=>a[1](c)),why:m.map(a=>a[0]).join(' + ')}:{ok:0}}
+/* ---- Ücretsiz gerçek AI (Pollinations, anahtarsız) + Deezer fotoğrafları ---- */
+async function llm(sys,usr){const k=localStorage.pkey,r=await fetch(k?'https://gen.pollinations.ai/v1/chat/completions':'https://text.pollinations.ai/openai',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},k?{Authorization:'Bearer '+k}:{}),body:JSON.stringify({model:'openai',messages:[{role:'system',content:sys},{role:'user',content:usr}],temperature:0}),signal:AbortSignal.timeout(25000)});if(!r.ok)throw 0;const d=await r.json();return d.choices[0].message.content||''}
+async function aiAns(q,c){try{const t=await llm(`Sen müzik tabanlı "Ben Kimim?" oyununda gizli sanatçısın: "${c.n}". Oyuncunun sorusunu bu sanatçı hakkındaki gerçek bilgilere göre cevapla. SADECE JSON ver: {"a":"evet" veya "hayir" veya "bilmiyorum","neden":"en fazla 8 kelimelik Türkçe gerekçe"}`,q);const j=JSON.parse(t.match(/\{[\s\S]*\}/)[0]),a=norm(j.a||'');if(a=='evet'||a=='hayir')return{ok:1,y:a=='evet',why:j.neden||'AI analizi'}}catch(e){}return an(q,c)}
+async function wpic(n){try{const id=await findId(n);if(!id)return'';const r=await jp('https://api.deezer.com/artist/'+id),u=r.picture_xl||r.picture_big||'';if(u&&!/\/artist\/\//.test(u))return u;const t=await jp(`https://api.deezer.com/artist/${id}/top?limit=3`),a=(t.data||[])[0];return a&&a.album?a.album.cover_big||'':''}catch(e){return''}}
+async function wAuto(y){const op=WV.cs.map((c,i)=>i).filter(i=>!WV.dn.has(i)),q=WV.lq,info=x=>{if(WV){WV.log.push({k:'s',x});wLog()}};info('🤖 AI kartları eliyor…');let ids=null;
+try{const t=await llm(`Müzik tabanlı "Ben Kimim?" oyunundasın. Gizli sanatçı hakkında "${q}" sorusunun cevabı ${y?'EVET':'HAYIR'}. Aşağıdaki numaralı sanatçılardan, bu cevapla KESİN ÇELİŞENLERİ (gerçekte cevabı ${y?'hayır':'evet'} olanları) bul. Emin olmadıklarını listeye alma. SADECE JSON ver: {"kapat":[numaralar]}`,op.map(i=>i+'. '+WV.cs[i].n).join('\n'));ids=(JSON.parse(t.match(/\{[\s\S]*\}/)[0]).kapat||[]).map(Number).filter(i=>op.includes(i))}catch(e){}
+if(!ids)ids=op.filter(i=>{const r=an(q,WV.cs[i]);return r.ok&&r.y!=y});
+ids.forEach((i,k)=>setTimeout(()=>{if(!WV)return;WV.dn.add(i);const f=$(`#wb [data-i="${i}"]`);f&&f.classList.add('dn')},k*160));info(ids.length?`🤖 ${ids.length} kartı kapattı`:'🤖 Kapatılacak kart bulamadım')}
 /* ---- Host mantığı ---- */
 async function wstart(){if(Object.keys(P).length>4)return alert('Ben Kimim en fazla 4 kişiyle oynanır.');
 inGame=1;bc({t:'w_load'});if(Object.keys(P).length<2)P.bot={n:'Bot',av:'🤖',s:0,bot:1};
-const used=new Set(),per=Math.ceil(36/cfg.g.length),cand=[];
+const used=new Set(),per=Math.ceil(32/cfg.g.length),cand=[];
 cfg.g.forEach(k=>cand.push(...shuf(G[k].s).filter(a=>!used.has(norm(a))&&used.add(norm(a))).slice(0,per)));
-const cs=shuf(cand).slice(0,36).map(n=>({n,k:'tsing',gs:Object.keys(G).filter(k=>G[k].s.some(x=>norm(x)==norm(n)))}));
-await Promise.all(cs.map(c=>Promise.race([face(c),new Promise(r=>setTimeout(r,12000))]).catch(()=>{})));
+const cs=shuf(cand).slice(0,32).map(n=>({n,k:'tsing',gs:Object.keys(G).filter(k=>G[k].s.some(x=>norm(x)==norm(n)))}));
+await Promise.all(cs.map(c=>Promise.race([wpic(c.n).then(u=>{c.img=u}),new Promise(r=>setTimeout(r,15000))]).catch(()=>{})));
 const L24=cs.filter(c=>c.img).concat(cs.filter(c=>!c.img)).slice(0,24).map(c=>({n:c.n,img:c.img||'',gs:c.gs,tr:c.gs.some(k=>GT.has(k))}));
 if(L24.length<24){inGame=0;delete P.bot;alert('Yeterli sanatçı bulunamadı, daha fazla tür seç.');return bc({t:'lobby',P,cfg})}
 const ids=Object.keys(P),sh=shuf([...Array(24).keys()]);WS={cs:L24,sec:{},ord:shuf(ids),alive:[...ids],bc:{},ph:'',turn:''};ids.forEach((id,i)=>WS.sec[id]=sh[i]);
@@ -758,7 +774,7 @@ function wRecv(d,id){if(!WS||!P[id])return;const A=WS.alive.includes(id);
 if(d.t=='w_chat')bc({t:'w_msg',k:'c',f:id,x:String(d.x||'').slice(0,140)});
 else if(d.t=='w_ask'&&A&&WS.turn==id&&WS.ph=='ask'&&d.tg!=id&&WS.alive.includes(d.tg)){WS.ph='ans';WS.tg=d.tg;WS.bq=null;WS.q=String(d.x||'').slice(0,140);
 bc({t:'w_msg',k:'q',f:id,to:d.tg,x:WS.q});bc({t:'w_ph',ph:'ans',tg:d.tg});
-if(d.tg=='bot')setTimeout(()=>{if(!WS)return;const r=an(WS.q,WS.cs[WS.sec.bot]);if(r.ok)wAns('bot',r.y,0);else{WS.ph='ask';bc({t:'w_msg',k:'s',x:'🤖 Bot: Bunu anlayamadım, başka şekilde sor.'});bc({t:'w_ph',ph:'ask'})}},1200+rnd(1200))}
+if(d.tg=='bot'){bc({t:'w_msg',k:'s',x:'🤖 Bot düşünüyor…'});aiAns(WS.q,WS.cs[WS.sec.bot]).then(r=>{if(!WS||WS.ph!='ans'||WS.tg!='bot')return;if(r.ok)wAns('bot',r.y,0);else{WS.ph='ask';bc({t:'w_msg',k:'s',x:'🤖 Bot: Bunu anlayamadım, başka şekilde sor.'});bc({t:'w_ph',ph:'ask'})}})}}
 else if(d.t=='w_ans'&&WS.ph=='ans'&&WS.tg==id)wAns(id,!!d.y,!!d.ai);
 else if(d.t=='w_pass'&&WS.turn==id&&WS.ph=='flip')wNxt();
 else if(d.t=='w_guess'&&A&&WS.turn==id&&WS.ph!='ans'&&WS.alive.includes(d.tg)&&d.tg!=id)wGuess(id,d.tg,+d.i)}
@@ -766,12 +782,12 @@ else if(d.t=='w_guess'&&A&&WS.turn==id&&WS.ph!='ans'&&WS.alive.includes(d.tg)&&d
 const wCd=(c,i,dn)=>`<div class="fc${dn?' dn':''}" data-i="${i}"><div><b>${c.img?`<img src="${esc(c.img)}" referrerpolicy=no-referrer alt="" onerror="this.outerHTML='<s>${esc(ini(c.n))}</s>'">`:`<s>${esc(ini(c.n))}</s>`}<em>${esc(c.n)}</em></b><u>?</u></div></div>`;
 function wH(m){
 if(m.t=='w_load')return scr('<div class="card c" style="margin-top:28vh"><div class=eq style="margin:0 0 14px">'+'<i></i>'.repeat(9)+'</div><h3>Kartlar hazırlanıyor…</h3><p class=m>Sanatçı fotoğrafları toplanıyor</p></div>','Hazırlanıyor');
-if(m.t=='w_start'){P=m.P;WV={cs:m.cs,me:-1,dn:new Set(),al:Object.keys(P),turn:'',ph:'',tg:null,tg0:'',log:[],gm:0};return wUI()}
+if(m.t=='w_start'){P=m.P;WV={cs:m.cs,me:-1,dn:new Set(),al:Object.keys(P),turn:'',ph:'',tg:null,tg0:'',log:[],gm:0,auto:1};return wUI()}
 if(!WV)return;
 if(m.t=='w_me'){WV.me=m.i;wMe()}
 else if(m.t=='w_turn'){P=m.P;WV.al=m.al;WV.turn=m.p;WV.ph='ask';WV.tg=null;WV.gm=0;WV.log.push({k:'s',x:'🎲 Sıra '+nm(m.p)+' oyuncusunda'});wLog();wSt()}
 else if(m.t=='w_ph'){WV.ph=m.ph;if(m.tg)WV.tg=m.tg;wSt()}
-else if(m.t=='w_msg'){if(m.k=='q')WV.lq=m.x;WV.log.push(m);wLog()}
+else if(m.t=='w_msg'){if(m.k=='q'){WV.lq=m.x;WV.lf=m.f}WV.log.push(m);wLog();if(m.k=='a'&&WV.lf==wid()&&WV.auto&&WV.al.includes(wid()))wAuto(m.y)}
 else if(m.t=='w_end')wEndUI(m)}
 function wUI(){scr(`<div class=hd><span class=pill id=wtp></span><span class=mode>🕵️ Ben Kimim?</span><span class=pill>🃏 24 kart</span></div><div class=wps id=wps></div><div class=wbo id=wb>${WV.cs.map((c,i)=>wCd(c,i,0)).join('')}</div><div id=wact style="display:flex;gap:8px;margin:0 0 12px"></div><div class=wcol><div><div class="card wmy" id=wmy></div><div class=card id=wai></div></div><div class=card><h2>💬 Sohbet</h2><div class=wlg id=wlg></div><div class=wqs id=wq></div><div class=row><input id=wi maxlength=140 placeholder="Sohbet…" autocomplete=off><button class=btn id=wsb>Gönder</button></div></div></div>`,'Ben Kimim');
 WV.tg0=WV.al.find(x=>x!=wid());
@@ -787,8 +803,8 @@ $('#wtp').textContent=!alive?'💀 Elendin':my?'🔥 Sıra sende':'⏳ Sıra: '+
 $('#wps').innerHTML=Object.keys(P).map(p=>`<button data-p="${p}" class="${p==WV.turn?'turn':''} ${p==WV.tg0&&p!=id?'tgt':''} ${WV.al.includes(p)?'':'out'}">${ava(P[p])} ${esc(P[p].n)}${p==id?' (sen)':''}${WV.al.includes(p)?'':' 💀'}</button>`).join('');
 $$('#wps button').forEach(b=>b.onclick=()=>{if(b.dataset.p!=id&&WV.al.includes(b.dataset.p)){WV.tg0=b.dataset.p;wSt()}});
 $('#wb').classList.toggle('gm',!!WV.gm);
-$('#wact').innerHTML=my&&alive&&WV.ph!='ans'?`<button class="btn ghost" id=wgm>${WV.gm?'✖ Tahmini iptal et':'🎯 Tahmin modu'}</button>`+(WV.ph=='flip'?'<button class=btn id=wpass>✅ Sırayı bitir</button>':''):'';
-if($('#wgm'))$('#wgm').onclick=()=>{WV.gm=!WV.gm;wSt()};if($('#wpass'))$('#wpass').onclick=()=>wS({t:'w_pass'});
+$('#wact').innerHTML=(alive?`<button class="btn ghost" id=wau>🤖 Otomatik kapat: ${WV.auto?'Açık':'Kapalı'}</button>`:'')+(my&&alive&&WV.ph!='ans'?`<button class="btn ghost" id=wgm>${WV.gm?'✖ Tahmini iptal et':'🎯 Tahmin modu'}</button>`+(WV.ph=='flip'?'<button class=btn id=wpass>✅ Sırayı bitir</button>':''):'');
+if($('#wgm'))$('#wgm').onclick=()=>{WV.gm=!WV.gm;wSt()};if($('#wpass'))$('#wpass').onclick=()=>wS({t:'w_pass'});if($('#wau'))$('#wau').onclick=()=>{WV.auto=!WV.auto;wSt()};
 const ask=my&&alive&&WV.ph=='ask';
 $('#wq').innerHTML=ask?QS.map((q,i)=>`<button data-q="${i}">${esc(q.t)}</button>`).join(''):'';
 $$('#wq button').forEach(b=>b.onclick=()=>wS({t:'w_ask',tg:WV.tg0,x:QS[+b.dataset.q].t}));
@@ -796,7 +812,7 @@ $('#wi').placeholder=ask?'Soru yaz → '+nm(WV.tg0)+' (sohbet için başa / koy)
 function wAI(){const id=wid(),a=$('#wai'),ans=WV.ph=='ans'&&WV.tg==id;
 a.innerHTML='<h2>🤖 Yardımcı AI</h2>'+(ans?`<p style="margin:0 0 10px"><b>Soru:</b> ${esc(WV.lq||'')}</p><div class=seg><button data-y=1>✅ Evet</button><button data-y=0>❌ Hayır</button></div><button class="btn ghost sk" id=wab>🤖 AI cevaplasın</button><p class=m id=wan style="margin:8px 0 0">Bilmiyorsan AI, kartına göre soruyu analiz edip yanıtlar.</p>`:`<p class=m style="margin:0">${WV.turn==id&&WV.ph=='flip'?'Cevaba göre kartları kapat, sonra sırayı bitir.':'Sana soru sorulunca burada Evet / Hayır diyebilir ya da AI’dan yardım isteyebilirsin.'}</p>`);
 $$('#wai [data-y]').forEach(b=>b.onclick=()=>wS({t:'w_ans',y:+b.dataset.y}));
-if($('#wab'))$('#wab').onclick=()=>{const r=an(WV.lq,WV.cs[WV.me]),n=$('#wan');if(!r.ok)return n.textContent='🤖 Bunu veri setimle yanıtlayamadım (tür, Türk/yabancı, harf ve kelime sayısı sorularını bilirim). Sen cevapla.';n.textContent='🤖 '+(r.y?'Evet':'Hayır')+' — '+r.why;$('#wab').disabled=1;setTimeout(()=>wS({t:'w_ans',y:r.y?1:0,ai:1}),900)}}
+if($('#wab'))$('#wab').onclick=async()=>{const n=$('#wan'),b=$('#wab');b.disabled=1;n.textContent='🤖 Düşünüyor…';const r=await aiAns(WV.lq,WV.cs[WV.me]);if(!r.ok){b.disabled=0;return n.textContent='🤖 Bunu yanıtlayamadım, sen cevapla.'}n.textContent='🤖 '+(r.y?'Evet':'Hayır')+' — '+r.why;setTimeout(()=>wS({t:'w_ans',y:r.y?1:0,ai:1}),900)}}
 function wLog(){const l=$('#wlg');if(!l)return;l.innerHTML=WV.log.map(m=>m.k=='q'?`<div class="wm q">❓ <b>${wN(m.f)}</b> → ${wN(m.to)}: ${esc(m.x)}</div>`:m.k=='a'?`<div class="wm a">${m.y?'✅ Evet':'❌ Hayır'} — ${wN(m.f)}${m.ai?' 🤖 (AI yanıtı)':''}</div>`:m.k=='c'?`<div class=wm><b>${wN(m.f)}:</b> ${esc(m.x)}</div>`:`<div class="wm s">${esc(m.x)}</div>`).join('');l.scrollTop=1e9}
 function wEndUI(m){const cs=WV.cs,w=P[m.w]=m.P[m.w]||P[m.w];P=m.P;WV=null;
 scr(`<div class=logo>🏆 Sonuç</div><p class=sub>${w?ava(w)+' '+esc(w.n)+' kazandı!':'Oyun bitti'}</p>`+Object.keys(m.sec).map(id=>`<div class=card><div class=pr style="border:0;padding:0"><span>${ava(P[id]||{})} ${esc((P[id]||{}).n||'?')}</span><b>${esc(cs[m.sec[id]].n)}</b></div></div>`).join('')+(host?'<button class=btn id=bk>↩ Lobiye dön</button>':'<p class="c m">Oda sahibi lobiye dönünce devam edersin…</p>')+'<div style="height:8px"></div><button class="btn ghost" id=whm>Çık</button>','Sonuç');
