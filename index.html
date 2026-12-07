@@ -762,21 +762,59 @@ let WS=null,WV=null;
 const GT=new Set(['tpop','tnew','trock','arab','trap','halk','nost']),
 gg=(c,a)=>c.gs.some(k=>a.includes(k)),nm=id=>(P[id]||{}).n||'?',wid=()=>myId(),wN=id=>esc(nm(id)),
 wS=o=>host?hrecv(o,'host'):hc.send(o),
-QS=[['Türk sanatçı mı?',c=>c.tr],['Yabancı sanatçı mı?',c=>!c.tr],['Pop müzik mi?',c=>gg(c,['tpop','tnew','ypop'])],['Rock mı?',c=>gg(c,['trock','yrock'])],['Rap / Hip-Hop mu?',c=>gg(c,['trap','yrap'])],['Arabesk mi?',c=>gg(c,['arab'])],['Halk / Sanat mı?',c=>gg(c,['halk'])],['Dance / Elektronik mi?',c=>gg(c,['dance'])],['Latin mi?',c=>gg(c,['latin'])],['K-Pop mu?',c=>gg(c,['kpop'])],['Nostalji / 80-90 mı?',c=>gg(c,['nost','r80'])],['İsmi tek kelime mi?',c=>!/ /.test(c.n)],['İsmi A–M arası harfle mi başlıyor?',c=>norm(c.n)[0]<='m'],['İsminde "A" harfi var mı?',c=>norm(c.n).includes('a')],['İsmi 9 harften uzun mu?',c=>c.n.length>9]].map(([t,f],i)=>({t,f,c:i<2?'Köken':i<11?'Müzik türü':'İsim'})).concat([...'aeiourstnkmd'].map(l=>({t:`İsminde "${l.toUpperCase()}" harfi var mı?`,f:c=>norm(c.n).includes(l),c:'Harfler'})),[...'abcdeghikmsty'].map(l=>({t:`İsmi "${l.toUpperCase()}" harfiyle mi başlıyor?`,f:c=>norm(c.n)[0]==l,c:'Harfler'}))),
-whoSet=()=>`<div class=card><h2><b>1</b> Müzik türleri · ${cfg.g.length}</h2><p class=m style="margin:0 0 10px">Seçtiğin türlerin karışımından 24 sanatçı gelir. Birden fazla tür seçebilirsin.</p><div class=grid>${Object.entries(G).map(([k,g])=>`<button class="tile ${cfg.g.includes(k)?'on':''}" data-g="${k}"><span class=e>${g.e}</span><b>${g.n}</b></button>`).join('')}</div></div><details class=card open><summary style="cursor:pointer"><b>Nasıl oynanır?</b></summary><p class=m style="margin:8px 0 0">Herkesin gizli bir sanatçı kartı olur. Sırası gelen rakibe evet/hayır sorusu sorar (sohbete yaz ya da hazır sorulardan seç) ve cevaba göre kartlarını kapatır. Rakibin kartını bildiğini düşünürsen 🎯 Tahmin modu ile seç: doğruysa kazanırsın. Toplam 2 tahmin hakkın var; ikisi de yanlış olursa elenirsin! Cevabı bilmiyorsan ⚡ Otomatik işaretleme'ya tıkla. Tek başına oynarsan rakibin 🤖 Bot olur, en fazla 4 kişi oynanır.</p></details>`;
-/* Yardımcı AI: soruyu analiz edip kartın özelliklerine göre cevaplar */
+QS=[['Türk sanatçı mı?',c=>c.tr],['Yabancı sanatçı mı?',c=>!c.tr],['Pop müzik mi?',c=>gg(c,['tpop','tnew','ypop'])],['Rock mı?',c=>gg(c,['trock','yrock'])],['Rap / Hip-Hop mu?',c=>gg(c,['trap','yrap'])],['Arabesk mi?',c=>gg(c,['arab'])],['Halk / Sanat mı?',c=>gg(c,['halk'])],['Dance / Elektronik mi?',c=>gg(c,['dance'])],['Latin mi?',c=>gg(c,['latin'])],['K-Pop mu?',c=>gg(c,['kpop'])],['Nostalji / 80-90 mı?',c=>gg(c,['nost','r80'])],['İsmi tek kelime mi?',c=>!/ /.test(c.n)],['İsmi A–M arası harfle mi başlıyor?',c=>norm(c.n)[0]<='m'],['İsminde "A" harfi var mı?',c=>norm(c.n).includes('a')],['İsmi 9 harften uzun mu?',c=>aiLn(c)>9]].map(([t,f],i)=>({t,f,c:i<2?'Köken':i<11?'Müzik türü':'İsim'})).concat([...'aeiourstnkmd'].map(l=>({t:`İsminde "${l.toUpperCase()}" harfi var mı?`,f:c=>norm(c.n).includes(l),c:'Harfler'})),[...'abcdeghikmsty'].map(l=>({t:`İsmi "${l.toUpperCase()}" harfiyle mi başlıyor?`,f:c=>norm(c.n)[0]==l,c:'Harfler'}))),
+whoSet=()=>`<div class=card><h2><b>1</b> Müzik türleri · ${cfg.g.length}</h2><p class=m style="margin:0 0 10px">Seçtiğin türlerin karışımından 24 sanatçı gelir. Birden fazla tür seçebilirsin.</p><div class=grid>${Object.entries(G).map(([k,g])=>`<button class="tile ${cfg.g.includes(k)?'on':''}" data-g="${k}"><span class=e>${g.e}</span><b>${g.n}</b></button>`).join('')}</div></div><details class=card open><summary style="cursor:pointer"><b>Nasıl oynanır?</b></summary><p class=m style="margin:8px 0 0">Herkesin gizli bir sanatçı kartı olur. Sırası gelen rakibe evet/hayır sorusu sorar (sohbete yaz ya da hazır sorulardan seç) ve cevaba göre kartlarını kapatır. Rakibin kartını bildiğini düşünürsen 🎯 Tahmin modu ile seç: doğruysa kazanırsın. Toplam 2 tahmin hakkın var; ikisi de yanlış olursa elenirsin! Cevabı bilmiyorsan ⚡ Otomatik işaretleme'ye tıkla; yazdığın soruyu kural tabanlı bir sistem çözümleyip kartına göre cevaplar. Tek başına oynarsan rakibin 🤖 Bot olur, en fazla 4 kişi oynanır.</p></details>`;
+/* Yardımcı (yapay zekâ YOK): Türkçe doğal dil kurallarıyla soruyu analiz edip kartın özelliklerine göre cevaplar */
+const aiLn=c=>c.n.replace(/[^\p{L}\p{N}]/gu,'').length,
+aiNum={tek:1,bir:1,iki:2,uc:3,dort:4,bes:5},
+aiStop=new Set(['isim','ismi','ismin','isminin','adi','adin','adinin','ad','sanatci','sanatcinin','harf','harfi','harfle','harfiyle','ile','mi','mu','sesli','sessiz','unlu','unsuz','hangi','kisi','ilk','son','bu','o','soyad','soyadi','rakam','sayi','kelime','isimde','isminde','adinda','kimse','biri']),
+aiGen=[[/\b(k ?pop|kpop|koreli|kore|korece)\b/,'K-Pop',['kpop']],
+[/\b(rap|rapci|hip ?hop|hiphop|trap)\b/,'Rap / Hip-Hop',['trap','yrap']],
+[/\b(rock|rockci|metal|alternatif)\b/,'Rock',['trock','yrock']],
+[/\barabesk\w*\b/,'Arabesk',['arab']],
+[/\b(halk|turku|sanat muzigi|sanat|tsm|bozlak|asik)\b/,'Halk / Sanat',['halk']],
+[/\b(dance|elektronik|edm|dj|house|techno|kulup)\b/,'Dance / Elektronik',['dance']],
+[/\b(latin|ispanyol|ispanyolca|reggaeton|salsa|brezilya)\b/,'Latin',['latin']],
+[/\b(nostalji|nostaljik|eski|klasik|efsane|80|90|80ler|90lar|80 ler|90 lar)\b/,'Nostalji / 80-90',['nost','r80']],
+[/\b(yeni nesil|genc|yeni|guncel|tiktok)\b/,'Yeni nesil',['tnew']],
+[/\bpop\b/,'Pop',['tpop','tnew','ypop']]];
 function an(x,c){const q=QS.find(o=>o.t==x);if(q)return{ok:1,y:q.f(c),why:q.t.replace('?','')};
-const t=' '+norm(x)+' ',m=[],l=(t.match(/ ([a-z]) /)||[])[1];
-if(l&&/basl/.test(t))m.push(['"'+l.toUpperCase()+'" ile başlıyor',c=>norm(c.n)[0]==l]);
-else if(l&&/(icin|iceri|var mi|geciyor)/.test(t))m.push(['"'+l.toUpperCase()+'" harfi var',c=>norm(c.n).includes(l)]);
-if(/(tek kelime|bir kelime)/.test(t))m.push(['tek kelimelik isim',c=>!/ /.test(c.n)]);
-if(/(iki kelime|soyad|soyisim)/.test(t))m.push(['iki kelimelik isim',c=>/ /.test(c.n)]);
-[[/kpop|koreli|kore /,'K-Pop',['kpop']],[/ (rap|hip ?hop|hiphop)/,'Rap',['trap','yrap']],[/rock/,'Rock',['trock','yrock']],[/arabesk/,'Arabesk',['arab']],[/(halk|sanat muzi)/,'Halk/Sanat',['halk']],[/(dance|elektronik| dj )/,'Dance',['dance']],[/latin/,'Latin',['latin']],[/(nostalji|80|90)/,'Nostalji',['nost','r80']],[/ pop /,'Pop',['tpop','tnew','ypop']]].forEach(([r,n,g])=>r.test(t)&&m.push([n,c=>gg(c,g)]));
-if(/yabanci/.test(t))m.push(['yabancı',c=>!c.tr]);else if(/(turk|yerli)/.test(t))m.push(['Türk',c=>c.tr]);
-return m.length?{ok:1,y:m.every(a=>a[1](c)),why:m.map(a=>a[0]).join(' + ')}:{ok:0}}
-/* Yapay zekâ yok: tüm cevaplar hazır soru sistemiyle (an) verilir */
+let t=' '+norm(x)+' ',m=[],r;const add=(k,w,f)=>m.push({k,w,f}),cut=s=>{t=t.replace(s,' ')},
+tok=re=>{const z=t.match(re);return z&&!aiStop.has(z[1])?z:null},nn=c=>norm(c.n),ns=c=>nn(c).replace(/ /g,'');
+const neg=/ (olmayan|disinda|haric|harici) /.test(t);
+/* sesli / sessiz harf */
+if(r=t.match(/ (sesli|unlu|sessiz|unsuz) harf(?:le|iyle|i)? (?:ile )?(?:mi )?(basl|bit)/)){const v=/^(sesli|unlu)/.test(r[1]),st=r[2]=='basl';add('l',(v?'sesli':'sessiz')+' harfle '+(st?'başlıyor':'bitiyor'),c=>{const s=ns(c),h=st?s[0]:s[s.length-1];return v==/[aeiou]/.test(h)});cut(r[0])}
+/* harf sayısı */
+if(r=t.match(/ (\d+) harf/)){const k=+r[1];let o='=';if(/ en az /.test(t))o='>=';else if(/ (en fazla|en cok) /.test(t))o='<=';else if(/(uzun|fazla|buyuk|ustu|asiyor|asan)/.test(t))o='>';else if(/( az |kisa|alti|kucuk)/.test(t))o='<';
+const w={'=':k+' harfli','>':k+' harften uzun','<':k+' harften kısa','>=':'en az '+k+' harfli','<=':'en fazla '+k+' harfli'}[o];
+add('n',w,c=>{const L=aiLn(c);return o=='='?L==k:o=='>'?L>k:o=='<'?L<k:o=='>='?L>=k:L<=k});cut(r[0])}
+/* kelime sayısı */
+if(r=t.match(/ (tek|bir|iki|uc|dort|bes|\d+) kelime/)){const k=aiNum[r[1]]||+r[1];add('n',k==1?'tek kelimelik isim':k+' kelimelik isim',c=>c.n.trim().split(/\s+/).length==k);cut(r[0])}
+else if(/ (soyad|soyisim|ad soyad|iki parca) /.test(t))add('n','ad + soyad (iki kelime)',c=>/ /.test(c.n.trim()));
+if(/ (rakam|sayi) (var|icer|gec)/.test(t))add('n','isimde rakam var',c=>/\d/.test(c.n));
+if(/ (ayni harf|cift harf)/.test(t)&&/ (yan yana|pespese|cift)/.test(t))add('n','yan yana aynı harf var',c=>/(.)\1/.test(ns(c)));
+/* başlangıç / bitiş / içerme */
+if(r=t.match(/ baslangic harf(?:i)? ([a-z0-9]+) /)||t.match(/ ilk harf(?:i)? ([a-z0-9]+) /)||tok(/ ([a-z0-9]+) (?:harf(?:i|iyle|le)? )?(?:ile )?(?:mi )?basl/)){const p=r[1];add('l','"'+p.toUpperCase()+'" ile başlıyor',c=>nn(c).startsWith(p))}
+if(r=t.match(/ son harf(?:i)? ([a-z0-9]+) /)||tok(/ ([a-z0-9]+) (?:harf(?:i|iyle|le)? )?(?:ile )?(?:mi )?bit/)){const p=r[1];add('l','"'+p.toUpperCase()+'" ile bitiyor',c=>nn(c).endsWith(p))}
+if(!m.some(a=>a.w.includes('başlıyor')||a.w.includes('bitiyor'))||/ (var|gec|icer|bulun)/.test(t)){if(r=tok(/ ([a-z]{1,5}) (?:harf(?:i|ini|leri|ler)? )?(?:var|gec|icer|bulun)/)){const p=r[1];add('l','"'+p.toUpperCase()+'"'+(p.length>1?' ':' harfi ')+'var',c=>nn(c).includes(p))}}
+/* tür ve köken */
+let t2=t;const gen=[];
+for(const [re,n,g] of aiGen){if(re.test(t2)){gen.push([n,g]);t2=t2.replace(re,' ')}}
+gen.forEach(([n,g])=>add('g',n,c=>gg(c,g)));
+const yb=/\b(yabanci|ingilizce|amerikan|amerikali|ingiliz|avrupali|dunya)\b/.test(t2),tk=/\b(turk|turkce|yerli|turkiye|turkiyeli|turkler)\b/.test(t2);
+if(yb&&tk)return{ok:0,hint:'tek şeyi sor: "Türk mü?" ya da "Yabancı mı?"'};
+if(yb)add('k','yabancı',c=>!c.tr);else if(tk)add('k','Türk',c=>c.tr);
+if(!m.length){/* en yakın hazır soruyu bul */
+const wt=s=>new Set(norm(s).split(' ').filter(w=>w.length>1)),a=wt(x);let best=null,bs=0;
+for(const o of QS){const b=wt(o.t),i=[...a].filter(w=>b.has(w)||(w.length>3&&[...b].some(z=>z.length>3&&z.startsWith(w.slice(0,4))))).length,s=i/Math.max(a.size,b.size,1);if(s>bs){bs=s;best=o}}
+if(best&&bs>=.5)return{ok:1,y:best.f(c),why:best.t.replace('?','')+' (en yakın soru)'};
+return{ok:0,hint:'örn: "Türk mü?", "Rock mu?", "A ile mi başlıyor?", "9 harften uzun mu?"'}}
+const or=/\b(veya|yahut|yoksa|ya da)\b/.test(t),gs=m.filter(a=>a.k=='g'),o=m.filter(a=>a.k!='g');
+let y=or?m.some(a=>a.f(c)):o.every(a=>a.f(c))&&(!gs.length||gs.some(a=>a.f(c)));if(neg)y=!y;
+return{ok:1,y,why:(neg?'olmayan: ':'')+m.map(a=>a.w).join(or?' veya ':' + ')}}
+/* Yapay zekâ yok: tüm cevaplar yukarıdaki kural tabanlı çözümleyici (an) ile verilir */
 let AIERR='';
-async function aiAns(q,c){return an(q,c)}
+async function aiAns(q,c){const r=an(q,c);AIERR=r.ok?'':(r.hint||'');return r}
 async function wpic(n){try{const id=await findId(n);if(!id)return'';const r=await jp('https://api.deezer.com/artist/'+id),u=r.picture_xl||r.picture_big||'';if(u&&!/\/artist\/\//.test(u))return u;const t=await jp(`https://api.deezer.com/artist/${id}/top?limit=3`),a=(t.data||[])[0];return a&&a.album?a.album.cover_big||'':''}catch(e){return''}}
 function wAuto(y){const op=WV.cs.map((c,i)=>i).filter(i=>!WV.dn.has(i)),q=WV.lq,info=x=>{if(WV){WV.log.push({k:'s',x});wLog()}};info('⚡ Kartlar otomatik kapatılıyor…');let ids=op.filter(i=>{const r=an(q,WV.cs[i]);return r.ok&&r.y!=y});
 ids.forEach((i,k)=>setTimeout(()=>{if(!WV)return;WV.dn.add(i);const f=$(`#wb [data-i="${i}"]`);f&&f.classList.add('dn')},k*260));setTimeout(()=>WV&&wS({t:'w_dn',dn:[...WV.dn]}),ids.length*260+100);info(ids.length?`⚡ ${ids.length} kart otomatik kapandı`:'⚡ Kapatılacak kart bulamadım')}
@@ -850,7 +888,7 @@ const ask=my&&alive&&WV.ph=='ask';
 $('#wq').innerHTML=ask?'<button class=btn id=wqb>🎲 Hazır soru seç / soru ara</button>':'';if($('#wqb'))$('#wqb').onclick=wQM;if(!ask&&$('#wov')&&$('#wov').dataset.k=='qm')wOvX();
 $('#wi').placeholder=ask&&WV.tg0!='bot'?'Soru yaz → '+nm(WV.tg0)+' (sohbet için başa / koy)':'Sohbet…';wAI();wOpp()}
 function wAI(){const id=wid(),a=$('#wai'),ans=WV.ph=='ans'&&WV.tg==id;
-a.innerHTML='<h2>⚡ Otomatik işaretleme</h2>'+(ans?`<p style="margin:0 0 10px"><b>Soru:</b> ${esc(WV.lq||'')}</p><div class=seg><button data-y=1>✅ Evet</button><button data-y=0>❌ Hayır</button></div><button class="btn ghost sk" id=wab>⚡ Otomatik işaretle</button><p class=m id=wan style="margin:8px 0 0">Hazır soruları kartına göre otomatik işaretler.</p>`:`<p class=m style="margin:0">${WV.turn==id&&WV.ph=='flip'?'Cevaba göre kartları kapat, sonra sırayı bitir.':'Sana soru sorulunca burada Evet / Hayır diyebilir ya da otomatik işaretleyebilirsin.'}</p>`);
+a.innerHTML='<h2>⚡ Otomatik işaretleme</h2>'+(ans?`<p style="margin:0 0 10px"><b>Soru:</b> ${esc(WV.lq||'')}</p><div class=seg><button data-y=1>✅ Evet</button><button data-y=0>❌ Hayır</button></div><button class="btn ghost sk" id=wab>⚡ Otomatik işaretle</button><p class=m id=wan style="margin:8px 0 0">Yazdığın soruyu analiz edip kartına göre otomatik işaretler.</p>`:`<p class=m style="margin:0">${WV.turn==id&&WV.ph=='flip'?'Cevaba göre kartları kapat, sonra sırayı bitir.':'Sana soru sorulunca burada Evet / Hayır diyebilir ya da otomatik işaretleyebilirsin.'}</p>`);
 $$('#wai [data-y]').forEach(b=>b.onclick=()=>wS({t:'w_ans',y:+b.dataset.y}));
 {const sh=ans&&(!WV.aa||WV.aaf),ov=$('#wov');if(sh&&!(ov&&ov.dataset.k=='am')){const o=wOv('am',`<div class=wq1>❓</div><p class=m style="margin:0">${wN(WV.lf)} soruyor:</p><h3 style="font-size:22px">${esc(WV.lq||'')}</h3><p class=m>Gizli kartın: <b>${esc(WV.cs[WV.me].n)}</b></p><div class=seg><button data-y=1 class=btn>✅ Evet</button><button data-y=0 class="btn ghost">❌ Hayır</button></div><button class="btn ghost sk" id=oa2>⚡ Otomatik işaretle</button><button class="btn ghost sk" id=oa>⚡ Bundan sonra otomatik cevapla</button>`);o.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>{wOvX();wS({t:'w_ans',y:+b.dataset.y})});o.querySelector('#oa2').onclick=()=>{wOvX();$('#wab')&&$('#wab').click()};o.querySelector('#oa').onclick=()=>{WV.aa=1;wOvX();wAutoAns(WV.lq);wSt()}}else if(!sh&&ov&&ov.dataset.k=='am')wOvX()}
 if($('#wab'))$('#wab').onclick=async()=>{const n=$('#wan'),b=$('#wab');b.disabled=1;n.textContent='⚡ Kontrol ediliyor…';const r=await aiAns(WV.lq,WV.cs[WV.me]);if(!r.ok){b.disabled=0;return n.textContent='🤖 Bunu yanıtlayamadım'+(AIERR?' ('+AIERR+')':'')+', sen cevapla.'}n.textContent='🤖 '+(r.y?'Evet':'Hayır')+' — '+r.why;setTimeout(()=>wS({t:'w_ans',y:r.y?1:0,ai:1}),900)}}
